@@ -1,0 +1,190 @@
+豫见中原 · 各照片合适大小代码
+================================================================
+
+【使用说明】
+1. 第一部分 CSS：粘贴到 <style> 标签的最末尾（放在原有样式之后，用来覆盖旧的冲突规则）。
+   特别提醒：请把原来的 .feature-media img { width:700px; height:400px; ... } 这一段删掉，
+   否则固定 700px 会让照片在手机上溢出。
+2. 第二部分 HTML：用下面的代码替换页面中对应的 5 处 <img>。
+   顺带修正了两个结构问题：殷墟图片、胡辣汤/洛阳水席的图片原来没有包在容器里，
+   图片说明文字也 stray 在 div 外面；同时把图文区的文字列 class 改成 feature-text。
+3. 图片路径：下面保留的是你当前文件里已改好的绝对路径写法；如果整个文件夹一起移动，
+   建议改成相对路径，例如 src="河南龙门石窟.jpg"（图片和 text.html 在同一目录）。
+
+
+================================================================
+一、CSS 代码（粘贴到 <style> 最末尾）
+================================================================
+
+        /* ========== 各照片的合适尺寸 ========== */
+
+        /* 卡片图片容器：烩面、胡辣汤、洛阳水席共用 */
+        .card-img {
+            height: 220px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;   /* 保持比例裁剪填充，图片不变形 */
+            display: block;
+        }
+
+        /* 1. 郑州烩面（原图 4:3）——卡片封面，铺满 100% × 220px */
+        .photo-huimian {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* 2. 逍遥胡辣汤（原图 3:2）——卡片封面，取景稍微上移 */
+        .photo-hulatang {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            object-position: center 40%;
+            display: block;
+        }
+
+        /* 3. 洛阳水席（原图 4:3）——卡片封面 */
+        .photo-shuixi {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* 图文区图片容器：龙门石窟、殷墟共用 */
+        .feature-media {
+            flex: 1;
+            min-height: 320px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-media img {
+            display: block;
+        }
+
+        /* 4. 龙门石窟（原图 1:1）——大图，最大宽 560px，高 360px */
+        .feature-media .photo-longmen {
+            width: 100%;
+            max-width: 560px;
+            height: 360px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 5. 殷墟甲骨文（原图 4:3）——大图，最大宽 560px，高 340px */
+        .feature-media .photo-yinxu {
+            width: 100%;
+            max-width: 560px;
+            height: 340px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 图片下方的文字说明 */
+        .photo-caption {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: #7a7060;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        /* 手机端自适应：照片随屏幕缩小，不溢出 */
+        @media (max-width: 768px) {
+            .feature-media .photo-longmen,
+            .feature-media .photo-yinxu {
+                max-width: 100%;
+                height: 220px;
+            }
+
+            .card-img,
+            .photo-huimian,
+            .photo-hulatang,
+            .photo-shuixi {
+                height: 180px;
+            }
+        }
+
+
+================================================================
+二、HTML 代码（替换对应的 5 处图片）
+================================================================
+
+<!-- 1. 龙门石窟：替换 <div class="feature-media"> 里那张 img + 说明文字 -->
+                    <div class="feature-media">
+                        <img src="E:\lutong\web期末作业\期末\河南龙门石窟.jpg"
+                             alt="龙门石窟卢舍那大佛" class="photo-longmen">
+                        <p class="photo-caption">龙门石窟卢舍那大佛</p>
+                    </div>
+
+<!-- 2. 殷墟：注意 img 必须包在 .feature-media 里 -->
+                <div class="feature-row">
+                    <div class="feature-text">
+                        <h2>殷墟 · 甲骨文的故乡</h2>
+                        <p>安阳殷墟是商代晚期都城遗址，甲骨文在此被发现，把中国有文字可考的历史向前推进了约一千年。一片片卜骨上契刻的古老文字，是中华文明起源最直接的见证。</p>
+                        <p>殷墟于2006年被列入《世界遗产名录》。今天的殷墟博物馆新馆，让三千年前的都城气象重新呈现在世人面前。</p>
+                    </div>
+                    <div class="feature-media">
+                        <img src="E:\lutong\web期末作业\期末\河南殷墟甲骨文.jpg"
+                             alt="殷墟 · 甲骨文的故乡" class="photo-yinxu">
+                        <p class="photo-caption">殷墟 · 甲骨文的故乡</p>
+                    </div>
+                </div>
+
+<!-- 3. 郑州烩面 -->
+                        <div class="card-img">
+                            <img src="E:\lutong\web期末作业\期末\河南烩面.jpg"
+                                 alt="郑州烩面" class="photo-huimian">
+                        </div>
+
+<!-- 4. 逍遥胡辣汤：img 放进 .card-img，文字部分改用 .card-body -->
+                    <article class="card">
+                        <div class="card-img">
+                            <img src="E:\lutong\web期末作业\期末\河南胡辣汤.jpg"
+                                 alt="逍遥胡辣汤" class="photo-hulatang">
+                        </div>
+                        <div class="card-body">
+                            <h3>逍遥胡辣汤</h3>
+                            <p>发源于周口西华县逍遥镇，制作技艺可追溯至宋代，以其独有的风味成为河南餐饮文化的代表符号。</p>
+                        </div>
+                    </article>
+
+<!-- 5. 洛阳水席：同上 -->
+                    <article class="card">
+                        <div class="card-img">
+                            <img src="E:\lutong\web期末作业\期末\洛阳水席.jpg"
+                                 alt="洛阳水席" class="photo-shuixi">
+                        </div>
+                        <div class="card-body">
+                            <h3>洛阳水席</h3>
+                            <p>洛阳水席制作技艺是国家级非遗，汤汤水水、一道一道依次上桌，酸辣之中见古都气度，是中原宴席文化的活态传承。</p>
+                        </div>
+                    </article>
+
+<!-- 另外：龙门石窟那一行的文字列也建议把 class="feature-media" 改成 class="feature-text"，
+     这样原有的 h2 / p 排版样式才会生效。 -->
+
+
+================================================================
+三、尺寸对照表（按原图比例定的显示尺寸）
+================================================================
+  郑州烩面      原图 2304×1728 (4:3)   ->  卡片封面 100% × 220px（手机 180px）
+  逍遥胡辣汤    原图 800×533  (3:2)    ->  卡片封面 100% × 220px（手机 180px）
+  洛阳水席      原图 2304×1728 (4:3)   ->  卡片封面 100% × 220px（手机 180px）
+  龙门石窟      原图 1080×1080 (1:1)   ->  图文大图 最大 560px × 360px（手机 220px）
+  殷墟甲骨文    原图 2304×1728 (4:3)   ->  图文大图 最大 560px × 340px（手机 220px）
+
+全部使用 object-fit: cover，照片保持原始比例裁剪填充，不会被拉伸变形。

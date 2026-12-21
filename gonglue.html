@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中原旅游攻略 · 一眼五千年</title>
+  <style>
+    :root {
+      --bg: #0f0c09;
+      --bg-card: #1a1510;
+      --bg-elevated: #221b14;
+      --gold: #c9a45c;
+      --gold-light: #e8c97a;
+      --gold-dim: #8a6d3b;
+      --text: #e8e0d5;
+      --text-muted: #a89880;
+      --text-dim: #6e604e;
+      --border: #2e2419;
+      --red: #a63a2b;
+      --jade: #4a7c6f;
+      --radius: 12px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, "PingFang SC", "Noto Serif SC", "Songti SC", "Microsoft YaHei", serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 纸张纹理感 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: 
+        radial-gradient(ellipse at 20% 10%, rgba(201,164,92,0.04) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 90%, rgba(166,58,43,0.03) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== 首屏 ===== */
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "中 原";
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: clamp(140px, 22vw, 280px);
+      font-weight: 900;
+      color: rgba(201,164,92,0.035);
+      letter-spacing: 0.1em;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.35em;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 78px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: 0.02em;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+      position: relative;
+    }
+
+    .hero h1 em::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 6px;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 40px;
+      line-height: 1.9;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .hero-meta span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-meta span::before {
+      content: "◆";
+      color: var(--gold-dim);
+      font-size: 8px;
+    }
+
+    /* ===== 导航条 ===== */
+    .nav {
+      position: sticky;
+      top: 64px;
+      z-index: 100;
+      background: rgba(15,12,9,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-inner::-webkit-scrollbar { display: none; }
+
+    .nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 15px 14px;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .nav a:hover {
+      color: var(--gold-light);
+      border-bottom-color: var(--gold);
+    }
+
+    /* ===== 区块标题 ===== */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-label {
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      color: var(--gold-dim);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 600px;
+      margin-bottom: 44px;
+    }
+
+    /* ===== 路线卡 ===== */
+    .routes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .route-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 26px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .route-card:hover {
+      border-color: var(--gold-dim);
+      transform: translateY(-3px);
+    }
+
+    .route-tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      border: 1px solid var(--gold-dim);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+
+    .route-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .route-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .route-days {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .route-days li {
+      font-size: 13.5px;
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+      color: var(--text);
+    }
+
+    .route-days .day {
+      flex-shrink: 0;
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      min-width: 44px;
+    }
+
+    .route-days .place {
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    /* ===== 景点网格 ===== */
+    .spots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .spot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s;
+    }
+
+    .spot-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--gold-dim);
+      opacity: 0.5;
+    }
+
+    .spot-card:hover { border-color: var(--gold-dim); }
+    .spot-card:hover::before { opacity: 1; }
+
+    .spot-city {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--gold-dim);
+      margin-bottom: 6px;
+    }
+
+    .spot-card h4 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .spot-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    .spot-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .fact {
+      font-size: 11.5px;
+      color: var(--gold-light);
+      background: rgba(201,164,92,0.08);
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    /* ===== 美食 ===== */
+    .food-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .food-col {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+    }
+
+    .food-col h4 {
+      font-size: 16px;
+      color: var(--gold);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.06em;
+    }
+
+    .food-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .food-col li {
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .food-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .food-note {
+      font-size: 12.5px;
+      color: var(--text-dim);
+    }
+
+    /* ===== 交通表格 ===== */
+    .transport-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 520px;
+    }
+
+    th {
+      text-align: left;
+      padding: 14px 18px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--gold-dim);
+      background: var(--bg-elevated);
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    td:first-child { color: var(--text); font-weight: 500; }
+
+    /* ===== 贴士 ===== */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .tip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+    }
+
+    .tip-icon {
+      font-size: 20px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .tip h4 {
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--gold-light);
+    }
+
+    .tip p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* ===== 季节条 ===== */
+    .season-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .season {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      text-align: center;
+    }
+
+    .season .s-name {
+      font-size: 13px;
+      color: var(--gold);
+      margin-bottom: 4px;
+      letter-spacing: 0.08em;
+    }
+
+    .season .s-temp {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .season .s-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ===== 页脚 ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-dim);
+    }
+
+    footer .f-mark {
+      color: var(--gold-dim);
+      letter-spacing: 0.3em;
+      margin-bottom: 10px;
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 640px) {
+      .hero { min-height: 78vh; padding: 60px 0 40px; }
+      .hero-meta { gap: 16px; flex-direction: column; }
+      .section { padding: 52px 0; }
+      .season-bar { grid-template-columns: repeat(2, 1fr); }
+      .route-card, .spot-card, .food-col, .tip { padding: 20px 18px; }
+    }
+    /* ===== 全站顶部导航 ===== */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      background: rgba(24, 38, 36, 0.93);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201, 169, 110, 0.18);
+    }
+
+    .sn-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .sn-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #D9BE8C;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+
+    .sn-logo span {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      background: #B22222;
+      color: #FFF6EE;
+      border-radius: 5px;
+      font-size: 0.95rem;
+      transform: rotate(-4deg);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .sn-menu {
+      display: flex;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .sn-link {
+      position: relative;
+      display: inline-block;
+      color: rgba(245, 240, 230, 0.82);
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      letter-spacing: 1.2px;
+      transition: color 0.3s;
+    }
+
+    .sn-link::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 4px;
+      height: 1px;
+      background: #C9A96E;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .sn-link:hover,
+    .sn-link.active {
+      color: #D9BE8C;
+    }
+
+    .sn-link:hover::after,
+    .sn-link.active::after {
+      transform: scaleX(1);
+    }
+
+    @media (max-width: 768px) {
+      .sn-inner { flex-direction: column; height: auto; padding: 10px 14px; gap: 6px; }
+      .sn-menu { flex-wrap: wrap; justify-content: center; gap: 2px; }
+      .sn-link { padding: 6px 10px; font-size: 0.82rem; }
+      .nav { position: static; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- 全站导航 -->
+<div class="site-nav" role="navigation">
+  <div class="sn-inner">
+    <a href="opening.html" class="sn-logo"><span>豫</span>豫见中原</a>
+    <ul class="sn-menu">
+      <li><a href="opening.html" class="sn-link">首页</a></li>
+      <li><a href="daolan.html" class="sn-link">中原文化导览</a></li>
+      <li><a href="meishi.html" class="sn-link">中原美食</a></li>
+      <li><a href="gonglue.html" class="sn-link active">中原旅游攻略</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- 首屏 -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">ZHONGYUAN · TRAVEL GUIDE</div>
+    <h1>中原，<br><em>一眼五千年</em></h1>
+    <p class="hero-sub">
+      从郑州的博物院到洛阳的石窟，从少林寺的晨钟到老君山的云海，再到开封的汴京烟火。高铁半小时串联四座古都，厚重与仙境之间，只隔一趟旅程。
+    </p>
+    <div class="hero-meta">
+      <span>建议 5–7 天</span>
+      <span>郑州进出 · 高铁串联</span>
+      <span>3–5 月 / 9–11 月最佳</span>
+      <span>人文 + 山水双主线</span>
+    </div>
+  </div>
+</header>
+
+<!-- 导航 -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#routes">路线</a>
+    <a href="#spots">必去景点</a>
+    <a href="#food">美食地图</a>
+    <a href="#transport">交通住宿</a>
+    <a href="#tips">行前贴士</a>
+  </div>
+</nav>
+
+<!-- 路线 -->
+<section class="section" id="routes">
+  <div class="container">
+    <div class="section-label">ROUTES</div>
+    <h2 class="section-title">两条主线，五种走法</h2>
+    <p class="section-desc">
+      中原旅行不必贪多。古都人文线适合初次到访，把郑州、登封、洛阳、开封串成一条不绕路的弧线；山水加深度线则把老君山、云台山或安阳殷墟接进来，节奏更从容。
+    </p>
+    <div class="routes-grid">
+      <div class="route-card">
+        <span class="route-tag">首刷首选 · 5 天 4 晚</span>
+        <h3>古都人文精华线</h3>
+        <p>郑州—登封—洛阳—开封，高铁 + 城际串联，每天一座城，不换酒店太频繁。</p>
+        <ul class="route-days">
+          <li><span class="day">D1</span><span>郑州：河南博物院 → 二七广场夜市<span class="place"> · 宿郑州</span></span></li>
+          <li><span class="day">D2</span><span>登封少林寺 → 赴洛阳 → 洛邑古城夜景<span class="place"> · 宿洛阳</span></span></li>
+          <li><span class="day">D3</span><span>龙门石窟 → 白马寺 → 老城十字街<span class="place"> · 宿洛阳</span></span></li>
+          <li><span class="day">D4</span><span>高铁赴开封 → 清明上河园全天 → 西司夜市<span class="place"> · 宿开封</span></span></li>
+          <li><span class="day">D5</span><span>开封府 / 大相国寺 → 返程<span class="place"> · 可从郑州或开封返</span></span></li>
+        </ul>
+      </div>
+      <div class="route-card">
+        <span class="route-tag">山水加码 · 7 天 6 晚</span>
+        <h3>深度环线</h3>
+        <p>在 5 日古都线的基础上，给老君山留出一整天，再加安阳殷墟或云台山。</p>
+        <ul class="route-days">
+          <li><span class="day">D1–2</span><span>郑州 + 少林寺 + 洛阳<span class="place"> · 同精华线</span></span></li>
+          <li><span class="day">D3</span><span>老君山一日：金顶道观群、云海日落<span class="place"> · 宿栾川或洛阳</span></span></li>
+          <li><span class="day">D4</span><span>龙门石窟 + 白马寺 + 洛邑古城<span class="place"> · 宿洛阳</span></span></li>
+          <li><span class="day">D5</span><span>开封清明上河园 + 万岁山武侠城<span class="place"> · 宿开封</span></span></li>
+          <li><span class="day">D6</span><span>安阳殷墟 + 中国文字博物馆<span class="place"> · 宿安阳或返郑</span></span></li>
+          <li><span class="day">D7</span><span>返程<span class="place"> · 安阳高铁直达</span></span></li>
+        </ul>
+      </div>
+      <div class="route-card">
+        <span class="route-tag">自驾环线 · 5 天</span>
+        <h3>郑州进出小环线</h3>
+        <p>适合自驾，把少林、龙门、老君山、云台山、开封串成一个顺时针环。</p>
+        <ul class="route-days">
+          <li><span class="day">D1</span><span>郑州 → 登封少林寺<span class="place"> · 宿登封</span></span></li>
+          <li><span class="day">D2</span><span>登封 → 洛阳龙门石窟<span class="place"> · 宿洛阳</span></span></li>
+          <li><span class="day">D3</span><span>洛阳 → 栾川老君山<span class="place"> · 宿景区或栾川</span></span></li>
+          <li><span class="day">D4</span><span>栾川 → 焦作云台山<span class="place"> · 宿岸上服务区</span></span></li>
+          <li><span class="day">D5</span><span>云台山 → 开封老城 → 返郑<span class="place"> · 环线闭合</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 必去景点 -->
+<section class="section" id="spots" style="background: var(--bg-elevated); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-label">MUST-SEE</div>
+    <h2 class="section-title">七个绕不开的名字</h2>
+    <p class="section-desc">
+      中原的“必去”不在数量，而在分量。以下七个地方，分别代表了石窟艺术、禅武、仙山、宋韵与华夏起源的不同面向。
+    </p>
+    <div class="spots-grid">
+      <div class="spot-card">
+        <div class="spot-city">洛阳</div>
+        <h4>龙门石窟</h4>
+        <p>世界文化遗产，卢舍那大佛的微笑是盛唐的注脚。夜游开放后，灯光下的石刻氛围远胜白日。</p>
+        <div class="spot-facts">
+          <span class="fact">门票 90 元</span>
+          <span class="fact">夜游 18:00–20:00 检票</span>
+          <span class="fact">建议 2–3 小时</span>
+        </div>
+      </div>
+      <div class="spot-card">
+        <div class="spot-city">登封</div>
+        <h4>嵩山少林寺</h4>
+        <p>禅宗祖庭与功夫圣地。武术表演每日多场，塔林沉默而震撼。建议早入园，避开旅行团高峰。</p>
+        <div class="spot-facts">
+          <span class="fact">门票 80 元</span>
+          <span class="fact">表演 10:30 / 11:30 / 15:00 / 16:30</span>
+        </div>
+      </div>
+      <div class="spot-card">
+        <div class="spot-city">栾川</div>
+        <h4>老君山</h4>
+        <p>“远赴人间惊鸿宴”的出处。金顶道观群立于山巅，晴天云海、冬日雪景都值得，索道是省力关键。</p>
+        <div class="spot-facts">
+          <span class="fact">门票 100 元</span>
+          <span class="fact">一级索道往返 130 元</span>
+          <span class="fact">16:00 停止索道上山</span>
+        </div>
+      </div>
+      <div class="spot-card">
+        <div class="spot-city">开封</div>
+        <h4>清明上河园</h4>
+        <p>以《清明上河图》为蓝本 1:1 复刻的宋代市井。全天实景演出不断，夜场《大宋·东京梦华》是压轴。</p>
+        <div class="spot-facts">
+          <span class="fact">门票约 120 元</span>
+          <span class="fact">夜场体验最佳</span>
+        </div>
+      </div>
+      <div class="spot-card">
+        <div class="spot-city">郑州</div>
+        <h4>河南博物院</h4>
+        <p>贾湖骨笛、妇好鸮尊、莲鹤方壶……华夏文明的“家底”都在这里。免费但必须提前预约。</p>
+        <div class="spot-facts">
+          <span class="fact">免费 · 周一闭馆</span>
+          <span class="fact">提前 3–5 天预约</span>
+        </div>
+      </div>
+      <div class="spot-card">
+        <div class="spot-city">郑州</div>
+        <h4>只有河南·戏剧幻城</h4>
+        <p>21 个沉浸式剧场，把中原的土地、粮食与历史做成一场情绪浓度极高的戏剧体验。至少留一整天。</p>
+        <div class="spot-facts">
+          <span class="fact">门票 290 元起</span>
+          <span class="fact">提前查演出表</span>
+        </div>
+      </div>
+      <div class="spot-card">
+        <div class="spot-city">安阳</div>
+        <h4>殷墟 & 中国文字博物馆</h4>
+        <p>甲骨文的出土地，汉字起源的现场。殷墟配讲解体验更佳，文字博物馆免费，适合慢看。</p>
+        <div class="spot-facts">
+          <span class="fact">殷墟世界遗产</span>
+          <span class="fact">文字博物馆免费</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 美食 -->
+<section class="section" id="food">
+  <div class="container">
+    <div class="section-label">FOOD MAP</div>
+    <h2 class="section-title">四座城，四张味觉名片</h2>
+    <p class="section-desc">
+      中原饮食的底色是“汤”与“面”，但每座城都有自己的脾气。郑州的烩面、洛阳的水席、开封的灌汤包、安阳的烧鸡，各自成章。
+    </p>
+    <div class="food-columns">
+      <div class="food-col">
+        <h4>郑州</h4>
+        <ul>
+          <li><span class="food-name">合记 / 萧记烩面</span><span class="food-note">羊肉汤底，面宽而韧，郑州人的日常</span></li>
+          <li><span class="food-name">胡辣汤 + 油馍头</span><span class="food-note">方中山等老店，辛辣开胃，早餐标配</span></li>
+          <li><span class="food-name">葛记焖饼</span><span class="food-note">饼丝吸满肉汁，酱香浓郁</span></li>
+          <li><span class="food-name">蔡记蒸饺</span><span class="food-note">皮薄馅足，灌汤流油</span></li>
+        </ul>
+      </div>
+      <div class="food-col">
+        <h4>洛阳</h4>
+        <ul>
+          <li><span class="food-name">洛阳水席</span><span class="food-note">24 道菜道道带汤，牡丹燕菜是头牌</span></li>
+          <li><span class="food-name">牛肉汤 / 羊肉汤</span><span class="food-note">洛阳人的清晨从一碗热汤开始，老店中午即收</span></li>
+          <li><span class="food-name">小街锅贴</span><span class="food-note">香脆大个头，夜市人气款</span></li>
+          <li><span class="food-name">浆面条 / 不翻汤</span><span class="food-note">酸香与胡椒辣，本地味觉密码</span></li>
+        </ul>
+      </div>
+      <div class="food-col">
+        <h4>开封</h4>
+        <ul>
+          <li><span class="food-name">灌汤包</span><span class="food-note">“提起像灯笼，放下似菊花”，先开窗后喝汤</span></li>
+          <li><span class="food-name">鲤鱼焙面</span><span class="food-note">糖醋软熘，先食鱼后泡面，一菜两吃</span></li>
+          <li><span class="food-name">桶子鸡</span><span class="food-note">皮黄肉嫩，咸香入骨</span></li>
+          <li><span class="food-name">炒凉粉 / 杏仁茶</span><span class="food-note">夜市里的碳水与甜香</span></li>
+        </ul>
+      </div>
+      <div class="food-col">
+        <h4>安阳 · 豫北</h4>
+        <ul>
+          <li><span class="food-name">道口烧鸡</span><span class="food-note">百年老味，骨肉一抖即离</span></li>
+          <li><span class="food-name">扁粉菜</span><span class="food-note">安阳早餐，粉条软糯，汤底醇厚</span></li>
+          <li><span class="food-name">皮渣</span><span class="food-note">红薯淀粉制成，煎炒皆宜</span></li>
+          <li><span class="food-name">闹汤驴肉</span><span class="food-note">焦作方向，肉烂汤浓</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 交通住宿 -->
+<section class="section" id="transport" style="background: var(--bg-elevated); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-label">GETTING AROUND</div>
+    <h2 class="section-title">高铁是中原旅行的骨架</h2>
+    <p class="section-desc">
+      郑州东站是绝对枢纽。古都之间的城际和高铁密集到“像坐地铁”，真正需要提前规划的是老君山、云台山这类离市区较远的山水景区。
+    </p>
+    <div class="transport-table-wrap" style="margin-bottom: 28px;">
+      <table>
+        <thead>
+          <tr>
+            <th>区间</th>
+            <th>方式</th>
+            <th>参考时长</th>
+            <th>备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>郑州 ↔ 开封</td>
+            <td>城际 / 高铁</td>
+            <td>约 26–30 分钟</td>
+            <td>开封站离老城极近，首选</td>
+          </tr>
+          <tr>
+            <td>郑州 ↔ 洛阳</td>
+            <td>高铁</td>
+            <td>约 40–60 分钟</td>
+            <td>班次密集，随到随走</td>
+          </tr>
+          <tr>
+            <td>郑州 ↔ 安阳</td>
+            <td>高铁</td>
+            <td>约 1 小时</td>
+            <td>殷墟 + 文字博物馆一日可往返</td>
+          </tr>
+          <tr>
+            <td>洛阳 ↔ 老君山</td>
+            <td>大巴 / 自驾 / 直通车</td>
+            <td>约 2–3 小时</td>
+            <td>建议住景区或栾川，次日上山</td>
+          </tr>
+          <tr>
+            <td>郑州 ↔ 云台山</td>
+            <td>直通车 / 自驾</td>
+            <td>约 1.5–2 小时</td>
+            <td>住岸上服务区最方便</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tips-grid">
+      <div class="tip">
+        <span class="tip-icon">🏨</span>
+        <h4>住宿落点</h4>
+        <p>郑州住二七广场或郑州东站地铁沿线；洛阳住洛邑古城 / 应天门周边，夜游方便；开封住清明上河园或西司夜市附近；老君山、云台山住景区门口。</p>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">🚄</span>
+        <h4>城际购票</h4>
+        <p>郑开、郑焦城际支持铁路 e 卡通刷码进出站，也可在 12306 购票。节假日提前预留进站时间。</p>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">🚫</span>
+        <h4>避坑提醒</h4>
+        <p>景点之间优先选高铁、官方大巴或景区直通车；路边拉客的黑车不要坐。少林寺门口武术推销直接忽略。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 贴士 -->
+<section class="section" id="tips">
+  <div class="container">
+    <div class="section-label">BEFORE YOU GO</div>
+    <h2 class="section-title">行前必须知道的几件事</h2>
+    <p class="section-desc">
+      中原的旅行体验，很大程度取决于“预约”和“穿鞋”这两件事。热门场馆不预约大概率白跑，石窟与山区的步行量也远超想象。
+    </p>
+    <div class="tips-grid">
+      <div class="tip">
+        <span class="tip-icon">📅</span>
+        <h4>预约是硬门槛</h4>
+        <p>河南博物院免费但需提前 3–5 天在公众号预约，周一闭馆。只有河南、龙门石窟、少林寺、清明上河园、老君山在节假日均需实名预约抢票。</p>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">👟</span>
+        <h4>鞋子比衣服重要</h4>
+        <p>龙门石窟、少林寺、云台山步行量大，务必穿舒适防滑的鞋。老君山山顶温差大，看日出要带厚外套。</p>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">🥣</span>
+        <h4>喝汤要赶早</h4>
+        <p>洛阳的牛肉汤、羊肉汤老店大多只做早市，中午前后就收摊。想喝头汤，得起早。</p>
+      </div>
+      <div class="tip">
+        <span class="tip-icon">🌤️</span>
+        <h4>防晒与补水</h4>
+        <p>石窟和古城遮阴少，夏秋季暴晒。高倍防晒、遮阳帽、足量饮水是标配；山区则要备薄外套应对早晚温差。</p>
+      </div>
+    </div>
+
+    <div class="season-bar">
+      <div class="season">
+        <div class="s-name">春 3–5 月</div>
+        <div class="s-temp">13–23°C</div>
+        <div class="s-note">洛阳牡丹盛放，古都氛围感最佳</div>
+      </div>
+      <div class="season">
+        <div class="s-name">夏 6–8 月</div>
+        <div class="s-temp">28–29°C</div>
+        <div class="s-note">炎热多雨，山区闷热，避开暴晒时段</div>
+      </div>
+      <div class="season">
+        <div class="s-name">秋 9–11 月</div>
+        <div class="s-temp">11–24°C</div>
+        <div class="s-note">秋高气爽，老君山云海概率高，体验最佳</div>
+      </div>
+      <div class="season">
+        <div class="s-name">冬 12–2 月</div>
+        <div class="s-temp">2–4°C</div>
+        <div class="s-note">寒冷干燥，老君山雪景仙气十足但山顶严寒</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="f-mark">中原 · 旅行参考</div>
+    <p>信息基于 2026 年公开来源整理，门票、开放时间与预约政策可能变动，出行前请以官方渠道为准。</p>
+  </div>
+</footer>
+
+<script>
+  // 平滑滚动
+  document.querySelectorAll('.nav a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>

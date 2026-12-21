@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中原味道 · 中原美食文化讲解</title>
+<meta name="description" content="中原味道：一箸千年，读懂中原烟火。讲解豫菜六味、中原饮食文化与风土故事。">
+<style>
+  :root{
+    --ink:#1C1410;
+    --ink-2:#3A2318;
+    --paper:#F6EFE4;
+    --paper-2:#EFE5D4;
+    --red:#9E2B25;
+    --red-2:#B8362E;
+    --gold:#C9A227;
+    --brown:#6B4423;
+    --line:rgba(28,20,16,.1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+
+  /* ============ 导航 ============ */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 6vw;
+    color:var(--paper);
+    transition:padding .4s ease, background .4s ease, color .4s ease, box-shadow .4s ease;
+  }
+  .nav.scrolled{
+    padding:12px 6vw;
+    background:rgba(246,239,228,.93);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    color:var(--ink);
+    box-shadow:0 1px 0 var(--line);
+  }
+  .logo{display:flex;align-items:center;gap:12px;}
+  .logo-mark{
+    width:38px;height:38px;flex:none;
+    display:grid;place-items:center;
+    background:var(--red);color:var(--paper);
+    font-size:1.1rem;border-radius:3px;
+    box-shadow:0 6px 16px -6px rgba(158,43,37,.9);
+    transform:rotate(-4deg);
+  }
+  .logo-text{font-size:1.15rem;letter-spacing:.22em;font-weight:700;}
+  .nav-links{display:flex;gap:38px;font-size:.92rem;letter-spacing:.14em;}
+  .nav-link{position:relative;opacity:.9;transition:opacity .3s;}
+  .nav-link::after{
+    content:'';position:absolute;left:0;bottom:-7px;
+    width:0;height:1px;background:currentColor;
+    transition:width .38s cubic-bezier(.2,.7,.3,1);
+  }
+  .nav-link:hover{opacity:1;}
+  .nav-link:hover::after{width:100%;}
+  .nav-cta{
+    padding:10px 24px;font-size:.88rem;letter-spacing:.18em;
+    border:1px solid currentColor;border-radius:2px;
+    transition:all .35s;
+  }
+  .nav-cta:hover{background:var(--red);border-color:var(--red);color:var(--paper);}
+
+  /* ============ 全站顶部导航 ============ */
+  .site-nav{
+    position:sticky;top:0;z-index:300;
+    background:rgba(24,38,36,.93);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(201,169,110,.18);
+  }
+  .sn-inner{
+    max-width:1180px;margin:0 auto;padding:0 24px;
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;
+  }
+  .sn-logo{
+    display:flex;align-items:center;gap:10px;
+    color:#D9BE8C;font-size:1.05rem;font-weight:600;letter-spacing:2px;
+    text-decoration:none;
+  }
+  .sn-logo span{
+    display:grid;place-items:center;width:30px;height:30px;
+    background:#B22222;color:#FFF6EE;border-radius:5px;
+    font-size:.95rem;transform:rotate(-4deg);
+    box-shadow:0 4px 12px rgba(0,0,0,.3);
+  }
+  .sn-menu{display:flex;gap:6px;margin:0;padding:0;list-style:none;}
+  .sn-link{
+    position:relative;
+    display:inline-block;color:rgba(245,240,230,.82);text-decoration:none;
+    padding:9px 16px;border-radius:20px;
+    font-size:.9rem;letter-spacing:1.2px;
+    transition:color .3s;
+  }
+  .sn-link::after{
+    content:"";position:absolute;left:16px;right:16px;bottom:4px;height:1px;
+    background:#C9A96E;transform:scaleX(0);transform-origin:center;
+    transition:transform .35s cubic-bezier(.22,.61,.36,1);
+  }
+  .sn-link:hover,.sn-link.active{color:#D9BE8C;}
+  .sn-link:hover::after,.sn-link.active::after{transform:scaleX(1);}
+  @media (max-width:768px){
+    .sn-inner{flex-direction:column;height:auto;padding:10px 14px;gap:6px;}
+    .sn-menu{flex-wrap:wrap;justify-content:center;gap:2px;}
+    .sn-link{padding:6px 10px;font-size:.82rem;}
+  }
+
+  /* ============ Hero ============ */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:grid;place-items:center;
+    background:
+      radial-gradient(ellipse at 50% 46%, rgba(12,7,4,.74) 0%, rgba(12,7,4,.42) 44%, rgba(12,7,4,0) 72%),
+      linear-gradient(180deg, rgba(16,10,6,.80) 0%, rgba(16,10,6,.62) 45%, rgba(16,10,6,.94) 100%),
+      url("洛阳水席.jpg") center 58% / cover no-repeat,
+      radial-gradient(ellipse at 50% 28%, #4A2C1B 0%, #2A1A12 48%, #150D08 100%);
+    overflow:hidden;
+    padding:0 6vw 120px;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px);
+  }
+  .hero-glow{
+    position:absolute;width:700px;height:700px;
+    top:-180px;left:50%;transform:translateX(-50%);
+    background:radial-gradient(circle,rgba(201,162,39,.16),transparent 65%);
+    filter:blur(20px);pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:2;text-align:center;max-width:900px;}
+  .hero-kicker{
+    font-size:.85rem;letter-spacing:.5em;text-indent:.5em;
+    color:var(--gold);margin-bottom:28px;
+    text-shadow:0 2px 14px rgba(0,0,0,.7);
+    opacity:0;animation:fadeUp .9s .1s forwards;
+  }
+  .hero-title{
+    font-size:clamp(3.2rem,13vw,9.5rem);
+    line-height:1;
+    letter-spacing:.12em;
+    text-indent:.12em;
+    font-weight:700;
+    background:linear-gradient(180deg,#FBF5EA 0%,#E8D9BC 48%,#C9A227 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 12px 40px rgba(0,0,0,.55));
+    opacity:0;animation:fadeUp 1s .25s forwards;
+  }
+  .hero-sub{
+    margin-top:30px;
+    font-size:clamp(.95rem,2vw,1.18rem);
+    letter-spacing:.28em;text-indent:.28em;
+    color:rgba(246,239,228,.78);
+    text-shadow:0 2px 16px rgba(0,0,0,.6);
+    opacity:0;animation:fadeUp 1s .45s forwards;
+  }
+  .hero-actions{
+    margin-top:52px;
+    display:flex;gap:18px;justify-content:center;flex-wrap:wrap;
+    opacity:0;animation:fadeUp 1s .65s forwards;
+  }
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(28px);}
+    to{opacity:1;transform:none;}
+  }
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:15px 38px;border-radius:2px;
+    font-size:.93rem;letter-spacing:.2em;text-indent:.2em;
+    transition:all .38s cubic-bezier(.2,.7,.3,1);
+    cursor:pointer;
+  }
+  .btn-solid{background:var(--red);color:var(--paper);}
+  .btn-solid:hover{
+    background:var(--red-2);transform:translateY(-3px);
+    box-shadow:0 16px 34px -12px rgba(158,43,37,.95);
+  }
+  .btn-line{border:1px solid rgba(246,239,228,.38);color:var(--paper);}
+  .btn-line:hover{border-color:var(--gold);color:var(--gold);}
+
+  .hero-hills{
+    position:absolute;bottom:0;left:0;width:100%;height:200px;
+    z-index:1;pointer-events:none;
+  }
+
+  /* ============ 数据条 ============ */
+  .stats{
+    background:var(--paper-2);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    display:grid;grid-template-columns:repeat(3,1fr);
+    padding:52px 6vw;
+  }
+  .stat{
+    text-align:center;
+    border-right:1px solid var(--line);
+  }
+  .stat:last-child{border-right:none;}
+  .stat b{
+    display:block;
+    font-size:clamp(2rem,4vw,2.8rem);
+    color:var(--red);letter-spacing:.04em;line-height:1.2;
+  }
+  .stat b em{font-size:.5em;font-style:normal;vertical-align:super;margin-left:2px;}
+  .stat span{
+    font-size:.86rem;letter-spacing:.22em;text-indent:.22em;
+    color:rgba(28,20,16,.55);
+  }
+
+  /* ============ 通用区块 ============ */
+  .section{padding:120px 6vw;position:relative;}
+  .section-head{text-align:center;max-width:720px;margin:0 auto 72px;}
+  .eyebrow{
+    font-size:.78rem;letter-spacing:.42em;text-indent:.42em;
+    color:var(--red);margin-bottom:18px;
+  }
+  .section-title{
+    font-size:clamp(1.9rem,4.2vw,2.9rem);
+    letter-spacing:.14em;text-indent:.14em;
+    font-weight:700;line-height:1.35;
+  }
+  .section-title.light{color:var(--paper);}
+  .section-desc{
+    margin-top:20px;
+    color:rgba(28,20,16,.6);
+    font-size:.98rem;letter-spacing:.05em;
+  }
+  .title-rule{
+    width:56px;height:2px;background:var(--red);
+    margin:22px auto 0;opacity:.85;
+  }
+
+  /* ============ 中原食韵 ============ */
+  .dish-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+    gap:32px;
+    max-width:1280px;margin:0 auto;
+  }
+  .dish{
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:4px;
+    overflow:hidden;
+    transition:transform .5s cubic-bezier(.2,.7,.3,1), box-shadow .5s;
+    position:relative;
+  }
+  .dish:hover{
+    transform:translateY(-10px);
+    box-shadow:0 30px 60px -30px rgba(28,20,16,.55);
+  }
+  .dish-visual{
+    position:relative;height:186px;
+    display:grid;place-items:center;overflow:hidden;
+    background:radial-gradient(circle at 32% 24%, var(--c1), var(--c2));
+  }
+  .dish-visual::before{
+    content:'';position:absolute;
+    width:132px;height:132px;border-radius:50%;
+    border:1px solid rgba(246,239,228,.28);
+    transition:transform .7s cubic-bezier(.2,.7,.3,1);
+  }
+  .dish:hover .dish-visual::before{transform:scale(1.14);}
+  .dish-visual::after{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 50% 130%, rgba(255,255,255,.22), transparent 62%);
+  }
+  .dish-char{
+    position:relative;z-index:1;
+    font-size:4.4rem;color:rgba(246,239,228,.94);
+    line-height:1;
+    text-shadow:0 4px 26px rgba(0,0,0,.35);
+  }
+  /* 有实拍图的封面：图片铺满，去掉圆形线框，保留底部压暗 */
+  .dish-visual.has-img::before{display:none;}
+  .dish-visual.has-img::after{
+    background:linear-gradient(180deg, rgba(20,14,10,.08) 0%, rgba(20,14,10,0) 42%, rgba(20,14,10,.42) 100%);
+  }
+  .dish-img{
+    position:absolute;inset:0;
+    width:100%;height:100%;object-fit:cover;
+    display:block;z-index:0;
+    transition:transform .9s cubic-bezier(.2,.7,.3,1);
+  }
+  .dish:hover .dish-img{transform:scale(1.06);}
+  .dish-body{padding:26px 28px 30px;}
+  .dish-body h3{
+    font-size:1.32rem;letter-spacing:.1em;font-weight:700;
+    margin-bottom:10px;
+  }
+  .dish-body p{
+    font-size:.92rem;line-height:1.9;
+    color:rgba(28,20,16,.62);
+    letter-spacing:.03em;
+  }
+  .dish-tag{
+    display:inline-block;margin-top:18px;
+    padding:5px 14px;font-size:.76rem;letter-spacing:.16em;
+    color:var(--red);
+    border:1px solid rgba(158,43,37,.32);
+    border-radius:2px;
+  }
+
+  /* ============ 文化溯源 ============ */
+  .story{
+    background:var(--paper-2);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .story-inner{
+    max-width:1180px;margin:0 auto;
+    display:grid;grid-template-columns:1.15fr .85fr;
+    gap:80px;align-items:center;
+  }
+  .story-text p{
+    margin-top:18px;
+    color:rgba(28,20,16,.68);
+    font-size:.98rem;letter-spacing:.04em;
+  }
+  .story-points{margin-top:38px;display:grid;gap:20px;}
+  .story-points li{
+    display:flex;gap:16px;align-items:flex-start;
+    padding-bottom:20px;
+    border-bottom:1px dashed rgba(28,20,16,.16);
+  }
+  .story-points li:last-child{border-bottom:none;padding-bottom:0;}
+  .story-points b{
+    flex:none;
+    width:56px;height:56px;border-radius:50%;
+    display:grid;place-items:center;
+    background:var(--red);color:var(--paper);
+    font-size:.9rem;letter-spacing:.06em;
+    box-shadow:0 10px 24px -12px rgba(158,43,37,.95);
+  }
+  .story-points span{
+    font-size:.9rem;line-height:1.8;
+    color:rgba(28,20,16,.62);
+    padding-top:10px;
+  }
+
+  .seal-wrap{display:grid;place-items:center;position:relative;}
+  .seal-wrap::before{
+    content:'';position:absolute;
+    width:280px;height:280px;border-radius:50%;
+    border:1px dashed rgba(28,20,16,.18);
+  }
+  .seal{
+    position:relative;z-index:1;
+    width:200px;height:200px;
+    display:grid;grid-template-columns:1fr 1fr;place-items:center;
+    background:var(--red);
+    color:var(--paper);
+    font-size:3rem;font-weight:700;line-height:1;
+    border-radius:8px;
+    transform:rotate(-6deg);
+    box-shadow:0 26px 52px -22px rgba(158,43,37,.95);
+    transition:transform .6s cubic-bezier(.2,.7,.3,1);
+  }
+  .seal:hover{transform:rotate(0deg) scale(1.04);}
+  .seal span{padding:4px;}
+
+  /* ============ 文化溯源配图 ============ */
+  .story-media{position:relative;padding:0 20px 30px 0;}
+  .story-photo{margin:0;position:relative;}
+  .story-photo img{
+    width:100%;height:440px;object-fit:cover;object-position:center;
+    display:block;border-radius:4px;
+    box-shadow:0 40px 70px -42px rgba(28,20,16,.8);
+    transition:transform .7s cubic-bezier(.2,.7,.3,1);
+  }
+  .story-media:hover .story-photo img{transform:translateY(-4px);}
+  .story-photo::after{
+    content:'';position:absolute;inset:12px;pointer-events:none;
+    border:1px solid rgba(246,239,228,.32);border-radius:2px;
+  }
+  .story-photo figcaption{
+    margin-top:16px;text-align:right;
+    font-size:.78rem;letter-spacing:.16em;
+    color:rgba(28,20,16,.48);
+  }
+  /* 印章压在配图右下角 */
+  .story-media .seal{
+    position:absolute;right:0;bottom:56px;
+    width:134px;height:134px;
+    font-size:2rem;
+    box-shadow:0 22px 42px -18px rgba(158,43,37,.92);
+  }
+
+  /* ============ 页脚 ============ */
+  .footer{
+    background:#140C08;
+    color:rgba(246,239,228,.55);
+    padding:70px 6vw 40px;
+    text-align:center;
+  }
+  .footer-brand{
+    font-size:1.5rem;letter-spacing:.34em;text-indent:.34em;
+    color:var(--paper);font-weight:700;
+  }
+  .footer-tag{
+    margin-top:14px;font-size:.86rem;letter-spacing:.24em;text-indent:.24em;
+    color:rgba(246,239,228,.42);
+  }
+  .footer-rule{
+    width:60px;height:1px;background:rgba(201,162,39,.55);
+    margin:38px auto;
+  }
+  .footer-bottom{
+    font-size:.78rem;letter-spacing:.12em;
+    color:rgba(246,239,228,.3);
+  }
+
+  /* ============ 滚动动画 ============ */
+  .reveal{
+    opacity:0;transform:translateY(28px);
+    transition:opacity .9s ease, transform .9s cubic-bezier(.2,.7,.3,1);
+  }
+  .reveal.in{opacity:1;transform:none;}
+
+  /* ============ 响应式 ============ */
+  @media (max-width:900px){
+    .story-inner{grid-template-columns:1fr;gap:56px;}
+    .seal-wrap{order:-1;}
+    .story-media{order:-1;}
+  }
+  @media (max-width:768px){
+    .nav-links{display:none;}
+    .section{padding:80px 6vw;}
+    .stats{grid-template-columns:1fr;gap:34px;padding:40px 6vw;}
+    .stat{border-right:none;border-bottom:1px solid var(--line);padding-bottom:28px;}
+    .stat:last-child{border-bottom:none;padding-bottom:0;}
+    .hero{padding-bottom:80px;}
+    .hero-hills{height:120px;}
+    .seal{width:160px;height:160px;font-size:2.3rem;}
+    .seal-wrap::before{width:220px;height:220px;}
+    .story-photo img{height:300px;}
+    .story-media .seal{width:96px;height:96px;font-size:1.45rem;bottom:44px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= 全站导航 ================= -->
+<div class="site-nav" id="nav" role="navigation">
+  <div class="sn-inner">
+    <a href="opening.html" class="sn-logo"><span>豫</span>豫见中原</a>
+    <ul class="sn-menu">
+      <li><a href="opening.html" class="sn-link">首页</a></li>
+      <li><a href="daolan.html" class="sn-link">中原文化导览</a></li>
+      <li><a href="meishi.html" class="sn-link active">中原美食</a></li>
+      <li><a href="gonglue.html" class="sn-link">中原旅游攻略</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= Hero ================= -->
+<section class="hero" id="top">
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <p class="hero-kicker">豫 菜 · 中 原 · 家 宴</p>
+    <h1 class="hero-title">中原味道</h1>
+    <p class="hero-sub">一箸千年，读懂中原烟火</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn btn-solid">品读豫菜</a>
+      <a href="#story" class="btn btn-line">文化溯源</a>
+    </div>
+  </div>
+
+  <svg class="hero-hills" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,200 L0,118 C120,72 220,124 340,96 C460,68 540,132 660,104 C780,76 880,140 1000,110 C1120,80 1240,134 1440,92 L1440,200 Z"
+          fill="rgba(0,0,0,.38)"/>
+    <path d="M0,200 L0,164 C160,126 260,172 400,150 C540,128 620,178 760,156 C900,134 1000,182 1140,156 C1280,130 1360,168 1440,148 L1440,200 Z"
+          fill="rgba(0,0,0,.6)"/>
+  </svg>
+</section>
+
+<!-- ================= 数据条 ================= -->
+<section class="stats">
+  <div class="stat"><b>3000<em>+</em></b><span>年 中原饮食史</span></div>
+  <div class="stat"><b>18</b><span>道 经典豫菜</span></div>
+  <div class="stat"><b>8</b><span>大 味型体系</span></div>
+</section>
+
+<!-- ================= 中原食韵 ================= -->
+<section class="section" id="menu">
+  <div class="section-head reveal">
+    <p class="eyebrow">中原食韵 · 六味</p>
+    <h2 class="section-title">灶上中原</h2>
+    <div class="title-rule"></div>
+    <p class="section-desc">从清晨一碗胡辣汤到深夜一笼灌汤包，中原人的日子，就藏在这六道味道里。这里不只有做法，更有每道菜背后的风土与故事。</p>
+  </div>
+
+  <div class="dish-grid" id="dishGrid">
+    <article class="dish reveal">
+      <div class="dish-visual has-img" style="--c1:#B04A32;--c2:#6E2A1B">
+        <img class="dish-img" src="河南烩面.jpg" alt="羊肉烩面" loading="lazy">
+      </div>
+      <div class="dish-body">
+        <h3>羊肉烩面</h3>
+        <p>河南面食的代表。羊骨老汤慢熬八小时，面片现扯现下，宽厚筋道。一碗烩面，汤、面、菜、肉俱全，是中原人最踏实的饱足。</p>
+        <span class="dish-tag">汤浓面宽</span>
+      </div>
+    </article>
+
+    <article class="dish reveal">
+      <div class="dish-visual has-img" style="--c1:#C57A2A;--c2:#7A4314">
+        <img class="dish-img" src="河南胡辣汤.jpg" alt="逍遥胡辣汤" loading="lazy">
+      </div>
+      <div class="dish-body">
+        <h3>逍遥胡辣汤</h3>
+        <p>胡椒辛香扑面，牛肉、面筋、木耳沉在稠汤里。它起源于周口逍遥镇，配一根油条，是中原人叫醒清晨的方式。</p>
+        <span class="dish-tag">晨起一碗</span>
+      </div>
+    </article>
+
+    <article class="dish reveal">
+      <div class="dish-visual has-img" style="--c1:#D8A93B;--c2:#8A6414">
+        <img class="dish-img" src="河南开封灌汤包.jpg" alt="开封灌汤包" loading="lazy">
+      </div>
+      <div class="dish-body">
+        <h3>开封灌汤包</h3>
+        <p>皮薄如纸，提起来像灯笼，放下去似菊花。吃法讲究“先开窗、后喝汤”，一口鲜汁，是北宋汴京流传至今的精致。</p>
+        <span class="dish-tag">皮薄汁丰</span>
+      </div>
+    </article>
+
+    <article class="dish reveal">
+      <div class="dish-visual has-img" style="--c1:#8A5A2B;--c2:#4A2C12">
+        <img class="dish-img" src="河南道口烧鸡.jpg" alt="道口烧鸡" loading="lazy">
+      </div>
+      <div class="dish-body">
+        <h3>道口烧鸡</h3>
+        <p>河南滑县道口镇的名产。百年老汤，八味香料，小火慢焖。出锅色泽红亮，轻轻一抖，骨肉自落，是豫菜卤味的功夫。</p>
+        <span class="dish-tag">酥香脱骨</span>
+      </div>
+    </article>
+
+    <article class="dish reveal">
+      <div class="dish-visual has-img" style="--c1:#A8442E;--c2:#5E1F14">
+        <img class="dish-img" src="河南黄河大鲤鱼.jpg" alt="黄河大鲤鱼" loading="lazy">
+      </div>
+      <div class="dish-body">
+        <h3>黄河大鲤鱼</h3>
+        <p>取黄河里的大鲤鱼，糖醋软溜而成，色泽红亮、外酥里嫩。酸甜适口之间，藏着豫菜“以汤提鲜”的老讲究。</p>
+        <span class="dish-tag">豫菜头牌</span>
+      </div>
+    </article>
+
+    <article class="dish reveal">
+      <div class="dish-visual has-img" style="--c1:#7A7A32;--c2:#3E4218">
+        <img class="dish-img" src="河南炒凉粉.jpg" alt="炒凉粉" loading="lazy">
+      </div>
+      <div class="dish-body">
+        <h3>炒凉粉</h3>
+        <p>铁锅热油，凉粉煎出焦壳，加一勺豆酱、一把蒜苗。它出自市井摊头，焦香软糯，是中原小吃里最接地气的滋味。</p>
+        <span class="dish-tag">焦香软糯</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 文化溯源 ================= -->
+<section class="section story" id="story">
+  <div class="story-inner">
+    <div class="story-text reveal">
+      <p class="eyebrow">文化 · 溯源</p>
+      <h2 class="section-title" style="text-align:left;text-indent:0;">中原饮食，讲究一个“中”</h2>
+      <p>中原地处九州腹地，四季分明，五谷丰登。这里以麦、面、牛羊肉和时蔬为日常，饮食不偏不倚、不浓不淡，讲究“中和”之味——这既是地理的馈赠，也是中原人的处世哲学。</p>
+      <p>豫菜不以奇取胜，而以“汤”提鲜、以“面”立身、以“家宴”聚人。从宫廷菜到市井摊，从一碗汤到一笼包，中原味道始终带着土地的厚道与灶火的温度。</p>
+
+      <ul class="story-points">
+        <li>
+          <b>汤为魂</b>
+          <span>中原菜重汤，牛骨、羊肉、老鸡文火慢煨，以汤提鲜、以汤入味，汤清味厚，不靠重料压味。</span>
+        </li>
+        <li>
+          <b>面为骨</b>
+          <span>烩面、蒸面、焖面、卤面，面食是中原餐桌的骨架。小麦磨粉，手工揉扯，筋道里藏着日子。</span>
+        </li>
+        <li>
+          <b>味求中</b>
+          <span>不偏甜、不偏辣、不偏咸，五味调和。豫菜的中和之味，正是中原文化“中”的味觉表达。</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="story-media reveal">
+      <figure class="story-photo">
+        <img src="河南美食.jpg" alt="中原食韵图谱 · 手绘河南美食">
+        <figcaption>中原食韵图谱 · 手绘</figcaption>
+      </figure>
+      <div class="seal">
+        <span>豫</span><span>味</span><span>中</span><span>原</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 页脚 ================= -->
+<footer class="footer">
+  <div class="footer-brand">中原味道</div>
+  <p class="footer-tag">一箸千年，读懂中原烟火</p>
+  <div class="footer-rule"></div>
+  <p class="footer-bottom">© 2024 中原味道 · 中原美食文化讲解</p>
+</footer>
+
+<script>
+  /* ---------- 导航滚动状态 ---------- */
+  const nav = document.getElementById('nav');
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- 滚动显现动画 ---------- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  /* ---------- 菜品卡片依次入场 ---------- */
+  const grid = document.getElementById('dishGrid');
+  if (grid) {
+    [...grid.children].forEach((el, i) => {
+      el.style.transitionDelay = (i * 0.08) + 's';
+    });
+  }
+</script>
+</body>
+</html>

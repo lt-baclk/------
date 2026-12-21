@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>豫见中原 · 河南传统文化</title>
+    <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap">
+    <style>
+        /* ========== 全局变量与重置 ========== */
+        :root {
+            --bronze-green: #2F4F4F;
+            --bronze-deep:  #1C2E2C;
+            --jun-red:      #8B3A3A;
+            --river-yellow: #C9A96E;
+            --gold-light:  #D9BE8C;
+            --jade-white:   #F5F0E6;
+            --paper:        #F7F3EA;
+            --card-bg:      #FFFDF9;
+            --ink-black:    #2A2620;
+            --ink-soft:     #6B6255;
+            --seal-red:     #B22222;
+            --line:         #E7DFCF;
+
+            --shadow-soft:  0 2px 12px rgba(60, 50, 30, 0.07);
+            --shadow-lift:  0 20px 44px rgba(60, 50, 30, 0.16);
+            --radius:       16px;
+            --ease:         cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+            background-color: var(--paper);
+            color: var(--ink-black);
+            line-height: 1.85;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* 极淡宣纸肌理 */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: .5;
+            background-image:
+                repeating-linear-gradient(0deg, rgba(120, 100, 60, 0.025) 0 1px, transparent 1px 3px),
+                repeating-linear-gradient(90deg, rgba(120, 100, 60, 0.018) 0 1px, transparent 1px 4px);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        #guide,
+        #food,
+        #contact {
+            scroll-margin-top: 84px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1180px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        ::selection {
+            background: rgba(201, 169, 110, 0.32);
+            color: var(--ink-black);
+        }
+
+        /* ========== 顶部导航 ========== */
+        .site-header {
+            background: rgba(24, 38, 36, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(201, 169, 110, 0.18);
+            transition: background 0.35s var(--ease), box-shadow 0.35s var(--ease);
+        }
+
+        /* 向下滚动后：导航背景加深、投影加重 */
+        .site-header.scrolled {
+            background: rgba(16, 28, 26, 0.96);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+        }
+
+        .nav-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--gold-light);
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            display: inline-grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            background: var(--seal-red);
+            color: #FFF6EE;
+            border: 1px solid rgba(255, 246, 238, 0.25);
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transform: rotate(-4deg);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+        }
+
+        .main-nav ul {
+            display: flex;
+            gap: 8px;
+        }
+
+        .main-nav a {
+            position: relative;
+            color: rgba(245, 240, 230, 0.82);
+            padding: 9px 16px;
+            border-radius: 20px;
+            font-size: 0.93rem;
+            letter-spacing: 1.5px;
+            transition: color 0.3s var(--ease), background-color 0.3s var(--ease);
+        }
+
+        .main-nav a::after {
+            content: "";
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 4px;
+            height: 1px;
+            background: var(--river-yellow);
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.35s var(--ease);
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--gold-light);
+        }
+
+        .main-nav a:hover::after,
+        .main-nav a.active::after {
+            transform: scaleX(1);
+        }
+
+        /* ========== 首页轮播区域 ========== */
+        .hero {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+            background: #14201f;
+            isolation: isolate;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.06);
+            transition: opacity 1s ease, transform 1.2s ease, visibility 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        .hero-slide:nth-child(1) {
+            background:
+                linear-gradient(180deg, rgba(14, 26, 24, 0.52) 0%, rgba(14, 26, 24, 0.62) 100%),
+                url("河南龙门石窟.jpg") center 30% / cover no-repeat,
+                linear-gradient(155deg, #162625 0%, #2F4F4F 55%, #162625 100%);
+        }
+
+        .hero-slide:nth-child(2) {
+            background:
+                linear-gradient(180deg, rgba(20, 14, 14, 0.5) 0%, rgba(20, 14, 14, 0.62) 100%),
+                url("河南豫剧.jpg") center 40% / cover no-repeat,
+                linear-gradient(155deg, #241616 0%, #5a2e2e 55%, #241616 100%);
+        }
+
+        .hero-slide:nth-child(3) {
+            background:
+                linear-gradient(180deg, rgba(18, 15, 10, 0.52) 0%, rgba(18, 15, 10, 0.64) 100%),
+                url("河南殷墟甲骨文.jpg") center / cover no-repeat,
+                linear-gradient(155deg, #221c12 0%, #5a4a2e 55%, #221c12 100%);
+        }
+
+        /* 激活幻灯片：电影感缓慢推近 */
+        .hero-slide.active {
+            animation: kenburns 12s var(--ease) both;
+        }
+
+        @keyframes kenburns {
+            from { transform: scale(1.06); }
+            to   { transform: scale(1.13); }
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(180deg,
+                rgba(10, 18, 18, 0.5) 0%, rgba(10, 18, 18, 0) 28%,
+                rgba(10, 18, 18, 0) 72%, rgba(10, 18, 18, 0.55) 100%);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            right: -120px;
+            bottom: -120px;
+            width: 360px;
+            height: 360px;
+            border: 1px solid rgba(201, 169, 110, 0.18);
+            border-radius: 50%;
+            z-index: 1;
+            pointer-events: none;
+            box-shadow: inset 0 0 80px rgba(201, 169, 110, 0.06);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: var(--jade-white);
+            padding: 0 24px;
+            max-width: 780px;
+        }
+
+        .hero-content > * {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+
+        .hero-slide.active .hero-content > * {
+            animation: heroIn 0.9s var(--ease) both;
+        }
+
+        .hero-slide.active .hero-content .kicker { animation-delay: 0.15s; }
+        .hero-slide.active .hero-content h1 { animation-delay: 0.3s; }
+        .hero-slide.active .hero-content p { animation-delay: 0.45s; }
+
+        @keyframes heroIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content .kicker {
+            display: inline-block;
+            border: 1px solid rgba(201, 169, 110, 0.55);
+            color: var(--gold-light);
+            background: rgba(201, 169, 110, 0.08);
+            padding: 7px 22px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            letter-spacing: 5px;
+            text-indent: 5px;
+            margin-bottom: 28px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            font-weight: 500;
+            letter-spacing: 10px;
+            text-indent: 10px;
+            margin-bottom: 24px;
+            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+            position: relative;
+            padding-bottom: 24px;
+        }
+
+        .hero-content h1::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 64px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(201, 169, 110, 0), var(--river-yellow), rgba(201, 169, 110, 0));
+        }
+
+        .hero-content p {
+            font-size: 1.02rem;
+            font-weight: 300;
+            opacity: 0.78;
+            letter-spacing: 1.5px;
+            line-height: 1.9;
+        }
+
+        .hero-dots {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .hero-dots button {
+            width: 28px;
+            height: 3px;
+            border: none;
+            border-radius: 2px;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: width 0.35s var(--ease), background 0.3s var(--ease);
+        }
+
+        .hero-dots button.active {
+            width: 44px;
+            background: var(--river-yellow);
+        }
+
+        /* 两侧悬停切换热区 */
+        .hero-side {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 14%;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        .hero-side--prev { left: 0; }
+        .hero-side--next { right: 0; }
+
+        /* 热区中央圆形箭头提示，悬停时淡入 */
+        .hero-side::after {
+            content: attr(data-arrow);
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(201, 169, 110, 0.45);
+            border-radius: 50%;
+            color: var(--gold-light);
+            font-size: 1.15rem;
+            line-height: 1;
+            opacity: 0;
+            transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+        }
+
+        .hero-side:hover::after {
+            opacity: 1;
+            transform: scale(1.06);
+        }
+
+        /* ========== 通用版块 ========== */
+        .section {
+            padding: 96px 0;
+        }
+
+        .section-alt {
+            background: #EFE9DD;
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-head h2 {
+            font-size: clamp(1.7rem, 3.2vw, 2.1rem);
+            font-weight: 600;
+            color: var(--bronze-deep);
+            letter-spacing: 6px;
+            text-indent: 6px;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 18px;
+        }
+
+        .section-head h2::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 56px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(201,169,110,0), var(--river-yellow), rgba(201,169,110,0));
+        }
+
+        .section-head p {
+            margin-top: 16px;
+            color: var(--ink-soft);
+            font-size: 0.92rem;
+            letter-spacing: 2.5px;
+            text-indent: 2.5px;
+        }
+
+        /* 版块标题上方英文小标签 */
+        .head-kicker {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 500;
+            letter-spacing: 0.42em;
+            text-indent: 0.42em;
+            color: var(--river-yellow);
+            margin-bottom: 14px;
+        }
+
+        /* ========== 卡片网格 ========== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lift);
+            border-color: rgba(201, 169, 110, 0.4);
+        }
+
+        .card-img {
+            height: 230px;
+            overflow: hidden;
+            flex-shrink: 0;
+            position: relative;
+            background: linear-gradient(135deg, var(--bronze-green), #4a6a6a);
+        }
+
+        .card-img img,
+        .card-img video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s var(--ease);
+        }
+
+        .card:hover .card-img img,
+        .card:hover .card-img video {
+            transform: scale(1.07);
+        }
+
+        /* 宣传片封面占位：未加载时的底色与质感 */
+        .photo-video {
+            height: 220px;
+            background:
+                radial-gradient(120% 90% at 50% 30%, rgba(201, 169, 110, 0.18) 0%, rgba(201, 169, 110, 0) 55%),
+                linear-gradient(155deg, #162625 0%, #2F4F4F 55%, #162625 100%);
+        }
+
+        /* 独立视频块：不带卡片外框与阴影，独占一行全宽展示 */
+        .video-alone {
+            grid-column: 1 / -1;
+            border: none;
+            background: transparent;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: none;
+            line-height: 0;
+            margin-bottom: 24px;
+        }
+
+        .video-alone video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* 封面内金框细描边 */
+        .card-img::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            box-shadow: inset 0 0 0 1px rgba(201, 169, 110, 0.16);
+            pointer-events: none;
+        }
+
+        /* 图片底部柔和渐变，压住图片层次 */
+        .card-img::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 62%, rgba(20, 26, 24, 0.18) 100%);
+            pointer-events: none;
+        }
+
+        .card:nth-child(2) .card-img {
+            background: linear-gradient(135deg, #6a3a3a, #8B3A3A);
+        }
+
+        .card:nth-child(3) .card-img {
+            background: linear-gradient(135deg, #5a4a2e, #8a7a5a);
+        }
+
+        .card-body {
+            padding: 26px 24px 30px;
+        }
+
+        .card-body h3 {
+            font-size: 1.18rem;
+            font-weight: 600;
+            color: var(--bronze-deep);
+            margin-bottom: 12px;
+            letter-spacing: 1.5px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        /* 标题下方短金线，hover 延展 */
+        .card-body h3::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 28px;
+            height: 1px;
+            background: var(--river-yellow);
+            transition: width 0.35s var(--ease);
+        }
+
+        .card:hover .card-body h3::after {
+            width: 46px;
+        }
+
+        .card-body p {
+            font-size: 0.9rem;
+            color: var(--ink-soft);
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .card-tag {
+            display: inline-block;
+            margin-top: 16px;
+            font-size: 0.74rem;
+            letter-spacing: 1.5px;
+            padding: 4px 14px;
+            border: 1px solid rgba(201, 169, 110, 0.7);
+            color: var(--bronze-green);
+            border-radius: 20px;
+        }
+
+        /* ========== 子页面横幅 ========== */
+        .page-banner {
+            background: linear-gradient(120deg, var(--bronze-green), #3d5a5a);
+            color: var(--jade-white);
+            text-align: center;
+            padding: 64px 20px 52px;
+        }
+
+        .page-banner h1 {
+            font-size: 2.4rem;
+            letter-spacing: 6px;
+            margin-bottom: 10px;
+        }
+
+        .page-banner p {
+            opacity: 0.75;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+        }
+
+        /* ========== 图文交替布局 ========== */
+        .feature-row {
+            display: flex;
+            align-items: center;
+            gap: 52px;
+            margin-bottom: 64px;
+        }
+
+        .feature-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .feature-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-text h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--bronze-deep);
+            margin-bottom: 18px;
+            letter-spacing: 2px;
+            position: relative;
+            padding-left: 18px;
+        }
+
+        .feature-text h2::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 7px;
+            bottom: 7px;
+            width: 3px;
+            background: var(--river-yellow);
+            border-radius: 2px;
+        }
+
+        .feature-text p {
+            color: var(--ink-soft);
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+            text-align: justify;
+        }
+
+        .feature-media {
+            flex: 1;
+            min-height: 320px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-media img {
+            display: block;
+            transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+        }
+
+        .feature-media:hover img {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 16px 38px rgba(60, 50, 30, 0.2);
+        }
+
+        .feature-media .photo-longmen {
+            width: 100%;
+            max-width: 560px;
+            height: 360px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: var(--radius);
+            border: 1px solid var(--line);
+            box-shadow: 0 10px 30px rgba(60, 50, 30, 0.14);
+        }
+
+        .feature-media .photo-yinxu {
+            width: 100%;
+            max-width: 560px;
+            height: 340px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: var(--radius);
+            border: 1px solid var(--line);
+            box-shadow: 0 10px 30px rgba(60, 50, 30, 0.14);
+        }
+
+        .photo-caption {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #7a7060;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        /* 卡片封面照片尺寸 */
+        .photo-huimian,
+        .photo-hulatang,
+        .photo-shuixi,
+        .photo-yuju,
+        .photo-jun,
+        .photo-shaolin {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .photo-hulatang { object-position: center 40%; }
+        .photo-yuju     { object-position: center 35%; }
+
+        /* ========== 表单 ========== */
+        .form-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-soft);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--bronze-green);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #DCD2BE;
+            border-radius: 10px;
+            background: #fff;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--ink-black);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--river-yellow);
+            box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.18);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 38px;
+            background: var(--bronze-deep);
+            color: var(--jade-white);
+            border: 1px solid var(--bronze-deep);
+            border-radius: 30px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            letter-spacing: 2.5px;
+            text-indent: 2.5px;
+            cursor: pointer;
+            transition: background 0.3s var(--ease), color 0.3s var(--ease),
+                        border-color 0.3s var(--ease), transform 0.2s var(--ease),
+                        box-shadow 0.3s var(--ease);
+        }
+
+        .btn:hover {
+            background: var(--river-yellow);
+            border-color: var(--river-yellow);
+            color: var(--ink-black);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(201, 169, 110, 0.28);
+        }
+
+        .form-msg {
+            margin-top: 14px;
+            font-size: 0.9rem;
+            color: var(--seal-red);
+            min-height: 1.2em;
+        }
+
+        /* ========== 音频 / 视频 ========== */
+        .media-box {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 28px;
+        }
+
+        .media-box h3 {
+            font-size: 1.1rem;
+            color: var(--bronze-green);
+            margin-bottom: 14px;
+            letter-spacing: 1px;
+        }
+
+        audio,
+        video {
+            width: 100%;
+            border-radius: 8px;
+            background: #f0ece4;
+        }
+
+        video {
+            max-height: 420px;
+        }
+
+        /* ========== 表格 ========== */
+        .heritage-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            font-size: 0.9rem;
+        }
+
+        .heritage-table th {
+            background: var(--bronze-deep);
+            color: var(--jade-white);
+            padding: 14px 16px;
+            text-align: left;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+
+        .heritage-table td {
+            padding: 13px 16px;
+            border-bottom: 1px solid #EDE6D8;
+            color: #444;
+        }
+
+        .heritage-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .heritage-table tr:hover td {
+            background: #F6F0E2;
+        }
+
+        /* ========== 页脚 ========== */
+        .site-footer {
+            background: #16211F;
+            color: rgba(245, 240, 230, 0.7);
+            padding: 52px 0 24px;
+            margin-top: 48px;
+            border-top: 1px solid rgba(201, 169, 110, 0.22);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .footer-grid h4 {
+            color: var(--gold-light);
+            font-size: 1rem;
+            margin-bottom: 14px;
+            letter-spacing: 2.5px;
+        }
+
+        .footer-grid p,
+        .footer-grid li {
+            font-size: 0.85rem;
+            line-height: 1.9;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(245, 240, 230, 0.45);
+            letter-spacing: 1.5px;
+        }
+
+        /* ========== 返回顶部按钮 ========== */
+        .back-top {
+            position: fixed;
+            right: 28px;
+            bottom: 32px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid rgba(201, 169, 110, 0.6);
+            background: rgba(24, 38, 36, 0.85);
+            color: var(--gold-light);
+            font-size: 1.1rem;
+            line-height: 1;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            opacity: 0;
+            transform: translateY(12px);
+            pointer-events: none;
+            transition: opacity 0.35s var(--ease), transform 0.35s var(--ease),
+                        background 0.3s var(--ease), color 0.3s var(--ease);
+            z-index: 90;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .back-top.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .back-top:hover {
+            background: var(--river-yellow);
+            color: var(--ink-black);
+        }
+
+        /* ========== 滚动入场动效 ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            html { scroll-behavior: auto; }
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 768px) {
+            .section {
+                padding: 56px 0;
+            }
+
+            .nav-wrap {
+                flex-direction: column;
+                height: auto;
+                padding: 14px 0;
+                gap: 12px;
+            }
+
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 4px;
+            }
+
+            .main-nav a {
+                padding: 7px 12px;
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                height: 440px;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+                letter-spacing: 5px;
+                text-indent: 5px;
+                padding-bottom: 18px;
+            }
+
+            .hero-content p {
+                font-size: 0.92rem;
+                letter-spacing: 1px;
+            }
+
+            .feature-row,
+            .feature-row:nth-child(even) {
+                flex-direction: column;
+                gap: 26px;
+            }
+
+            .feature-media {
+                min-height: 200px;
+                width: 100%;
+            }
+
+            .feature-media .photo-longmen,
+            .feature-media .photo-yinxu {
+                max-width: 100%;
+                height: 220px;
+            }
+
+            .card-img,
+            .photo-huimian,
+            .photo-hulatang,
+            .photo-shuixi,
+            .photo-yuju,
+            .photo-jun,
+            .photo-shaolin {
+                height: 180px;
+            }
+
+            .form-card {
+                padding: 24px 18px;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+
+    <!-- ==================== 顶部导航 ==================== -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="#top" class="logo"><span>豫</span> 豫见中原</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#top" class="active">首页</a></li>
+                    <li><a href="daolan.html">中原文化导览</a></li>
+                    <li><a href="meishi.html">中原美食</a></li>
+                    <li><a href="gonglue.html">中原旅游攻略</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== 首页轮播 ==================== -->
+    <section class="hero" id="heroCarousel">
+        <div class="hero-slide active">
+            <div class="hero-content">
+                <span class="kicker">天地之中 · 华夏之源</span>
+                <h1>豫见中原</h1>
+                <p>黄河厚土，孕育千年文明；青铜钧釉，凝练中原气韵。</p>
+            </div>
+        </div>
+        <div class="hero-slide">
+            <div class="hero-content">
+                <span class="kicker">非遗薪火 · 匠心传承</span>
+                <h1>豫剧与少林</h1>
+                <p>一台梆子腔唱尽人间悲欢，一套少林拳守住禅武初心。</p>
+            </div>
+        </div>
+        <div class="hero-slide">
+            <div class="hero-content">
+                <span class="kicker">石窟巍峨 · 甲骨千年</span>
+                <h1>古建遗珍</h1>
+                <p>龙门造像凝望伊水，殷墟甲骨刻录文明的初声。</p>
+            </div>
+        </div>
+        <button class="hero-side hero-side--prev" type="button" data-arrow="‹" aria-label="上一张"></button>
+        <button class="hero-side hero-side--next" type="button" data-arrow="›" aria-label="下一张"></button>
+        <div class="hero-dots" id="heroDots"></div>
+    </section>
+
+    <!-- ==================== 首页内容 ==================== -->
+    <main>
+        <!-- 文化导览卡片 -->
+        <section class="section" id="guide">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="head-kicker">CULTURAL HERITAGE</span>
+                    <h2>中原文化</h2>
+                    <p>从戏曲武艺到窑火丹青，从石窟古刹到人间烟火</p>
+                </div>
+                <div class="card-grid">
+                    <div class="video-alone reveal">
+                        <video class="photo-video" src="河南宣传片.mp4" controls muted loop preload="metadata" playsinline></video>
+                    </div>
+                    <article class="card reveal">
+                        <div class="card-img">
+                            <img src="河南豫剧.jpg" alt="豫剧 · 梆子声腔" class="photo-yuju">
+                        </div>
+                        <div class="card-body">
+                            <h3>豫剧</h3>
+                            <p>中国第一大地方剧种，以铿锵大气、抑扬有度著称。一曲《花木兰》，唱出中原儿女的家国情怀。</p>
+                            <span class="card-tag">国家级非遗</span>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-img">
+                            <img src="河南钧窑.jpg" alt="钧瓷 · 窑变万彩" class="photo-jun">
+                        </div>
+                        <div class="card-body">
+                            <h3>钧瓷烧制技艺</h3>
+                            <p>“入窑一色，出窑万彩。”钧瓷以铜红釉和自然窑变闻名，每一件都是天人合一的孤品。</p>
+                            <span class="card-tag">国家级非遗</span>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-img">
+                            <img src="河南少林寺.jpg" alt="少林 · 禅武合一" class="photo-shaolin">
+                        </div>
+                        <div class="card-body">
+                            <h3>少林功夫</h3>
+                            <p>发源于嵩山少林寺，以刚柔并济、以武修德为核心理念，是中国武术文化的重要象征。</p>
+                            <span class="card-tag">国家级非遗</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 图文交替：龙门石窟 -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="feature-row reveal">
+                    <div class="feature-text">
+                        <h2>龙门石窟 · 石刻艺术的千年长卷</h2>
+                        <p>龙门石窟坐落于洛阳伊河两岸，开凿于北魏，历经东魏、西魏、北齐、隋、唐、宋等朝代连续大规模营造达400余年。现存窟龛2300余个、造像近11万尊，2000年被列入《世界遗产名录》。</p>
+                        <p>卢舍那大佛面容丰腴、神态庄严，是唐代石刻艺术的巅峰之作。每一次驻足凝望，都是与千年前工匠的一次跨时空对话。</p>
+                    </div>
+                    <div class="feature-media">
+                        <img src="河南龙门石窟.jpg"
+                             alt="龙门石窟卢舍那大佛" class="photo-longmen">
+                        <p class="photo-caption">龙门石窟卢舍那大佛</p>
+                    </div>
+                </div>
+
+                <div class="feature-row reveal">
+                    <div class="feature-text">
+                        <h2>殷墟 · 甲骨文的故乡</h2>
+                        <p>安阳殷墟是商代晚期都城遗址，甲骨文在此被发现，把中国有文字可考的历史向前推进了约一千年。一片片卜骨上契刻的古老文字，是中华文明起源最直接的见证。</p>
+                        <p>殷墟于2006年被列入《世界遗产名录》。今天的殷墟博物馆新馆，让三千年前的都城气象重新呈现在世人面前。</p>
+                    </div>
+                    <div class="feature-media">
+                        <img src="河南殷墟甲骨文.jpg"
+                             alt="殷墟 · 甲骨文的故乡" class="photo-yinxu">
+                        <p class="photo-caption">殷墟 · 甲骨文的故乡</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 中原味道速览 -->
+        <section class="section" id="food">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="head-kicker">CENTRAL PLAINS TASTE</span>
+                    <h2>中原味道</h2>
+                    <p>一碗烩面，一勺胡辣汤，一席洛阳水席</p>
+                </div>
+                <div class="card-grid">
+                    <article class="card reveal">
+                        <div class="card-img">
+                            <img src="河南烩面.jpg" alt="郑州烩面" class="photo-huimian">
+                        </div>
+                        <div class="card-body">
+                            <h3>郑州烩面</h3>
+                            <p>以小山羊肉和羊骨熬制5小时以上的高汤为灵魂，荤、素、汤、菜、饭兼而有之，是河南最具代表性的面食之一。</p>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-img">
+                            <img src="河南胡辣汤.jpg" alt="逍遥胡辣汤" class="photo-hulatang">
+                        </div>
+                        <div class="card-body">
+                            <h3>逍遥胡辣汤</h3>
+                            <p>发源于周口西华县逍遥镇，制作技艺可追溯至宋代，以其独有的风味成为河南餐饮文化的代表符号。</p>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-img">
+                            <img src="洛阳水席.jpg" alt="洛阳水席" class="photo-shuixi">
+                        </div>
+                        <div class="card-body">
+                            <h3>洛阳水席</h3>
+                            <p>洛阳水席制作技艺是国家级非遗，汤汤水水、一道一道依次上桌，酸辣之中见古都气度，是中原宴席文化的活态传承。</p>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-img">
+                            <img src="河南道口烧鸡.jpg" alt="道口烧鸡" class="photo-shuixi">
+                        </div>
+                        <div class="card-body">
+                            <h3>河南道口烧鸡</h3>
+                            <p>发源于安阳市滑县道口镇，制作技艺可追溯至清朝，以其独有的风味成为河南餐饮文化的代表符号。</p>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-img">
+                            <img src="河南固始鹅块.jpg" alt="固始鹅块" class="photo-shuixi">
+                        </div>
+                        <div class="card-body">
+                            <h3>固始鹅块</h3>
+                            <p>发源于信阳市固始县，制作技艺可追溯至隋唐时期，以其独有的风味成为河南餐饮文化的代表符号。</p>
+                        </div>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-img">
+                            <img src="河南开封灌汤包.jpg" alt="开封灌汤包" class="photo-shuixi">
+                        </div>
+                        <div class="card-body">
+                            <h3>开封灌汤包</h3>
+                            <p>发源于开封市，制作技艺可追溯至北宋时期，以其独有的风味成为河南餐饮文化的代表符号。</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- 网页讲解视频 -->
+        <section class="section" id="intro-video">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="head-kicker">WEBSITE WALKTHROUGH</span>
+                    <h2>网页讲解视频</h2>
+                    <p>本网站设计思路与功能演示</p>
+                </div>
+                <div class="media-box reveal">
+                    <video src="../讲解视频.mp4" controls preload="metadata" playsinline></video>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="site-footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>关于本站</h4>
+                    <p>“豫见中原”是 Web 前端课程期末考核作品，以河南传统文化为主题，展示非遗技艺、古建遗珍与中原味道。</p>
+                </div>
+                <div>
+                    <h4>制作人员</h4>
+                    <p>234*173*118*15*卢*仝</p>
+                    <p>计算机科学与技术18</p>
+                </div>
+                <div>
+                    <h4>联系方式</h4>
+                    <p>邮箱：20*5171*66*87@qq.com</p>
+                    <p>电话：138*389*26*39*2</p>
+                </div>
+                <div>
+                    <h4>版权声明</h4>
+                    <p>© 2026 豫见中原 · 河南传统文化网</p>
+                    <p>本站仅用于课程学习与展示，非商业用途。</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                弘扬中华优秀传统文化 · 豫见中原 · 河南传统文化主题网站
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部 -->
+    <button class="back-top" id="backTop" type="button" aria-label="返回顶部">↑</button>
+
+    <!-- ==================== JavaScript ==================== -->
+    <script>
+        /* ---------- 首页轮播 ---------- */
+        (function () {
+            const hero = document.getElementById('heroCarousel');
+            if (!hero) return;
+            const slides = hero.querySelectorAll('.hero-slide');
+            const dotsWrap = document.getElementById('heroDots');
+            let current = 0;
+            let timer = null;
+
+            slides.forEach((_, i) => {
+                const btn = document.createElement('button');
+                if (i === 0) btn.classList.add('active');
+                btn.addEventListener('click', () => goTo(i));
+                dotsWrap.appendChild(btn);
+            });
+
+            const dots = dotsWrap.querySelectorAll('button');
+
+            function goTo(index) {
+                slides[current].classList.remove('active');
+                dots[current].classList.remove('active');
+                current = (index + slides.length) % slides.length;
+                slides[current].classList.add('active');
+                dots[current].classList.add('active');
+            }
+
+            function next() {
+                goTo(current + 1);
+            }
+
+            function startAuto() {
+                timer = setInterval(next, 4500);
+            }
+
+            function stopAuto() {
+                clearInterval(timer);
+            }
+
+            hero.addEventListener('mouseenter', stopAuto);
+            hero.addEventListener('mouseleave', startAuto);
+
+            /* 鼠标悬停左右两侧热区：切换上一张 / 下一张 */
+            const prevBtn = hero.querySelector('.hero-side--prev');
+            const nextBtn = hero.querySelector('.hero-side--next');
+            prevBtn.addEventListener('mouseenter', () => goTo(current - 1));
+            nextBtn.addEventListener('mouseenter', () => goTo(current + 1));
+
+            startAuto();
+
+            window.heroGoTo = goTo;
+        })();
+
+        /* ---------- 顶部导航锚点高亮 ---------- */
+        (function () {
+            const navLinks = Array.from(document.querySelectorAll('.main-nav a[href^="#"]'));
+            const sections = ['guide', 'food', 'contact']
+                .map(id => document.getElementById(id))
+                .filter(Boolean);
+
+            function setActive(hash) {
+                navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === hash));
+            }
+
+            navLinks.forEach(a => {
+                a.addEventListener('click', () => setActive(a.getAttribute('href')));
+            });
+
+            if (!('IntersectionObserver' in window)) return;
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) setActive('#' + entry.target.id);
+                });
+            }, { rootMargin: '-40% 0px -55% 0px' });
+            sections.forEach(s => observer.observe(s));
+        })();
+
+        /* ---------- 滚动入场渐显 ---------- */
+        (function () {
+            const items = document.querySelectorAll('.reveal');
+            if (!items.length) return;
+
+            const reduce = window.matchMedia &&
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduce || !('IntersectionObserver' in window)) {
+                items.forEach(el => el.classList.add('in'));
+                return;
+            }
+
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in');
+                        entry.target.style.transitionDelay = '0s';
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+            items.forEach(el => {
+                const sib = el.parentElement
+                    ? Array.prototype.indexOf.call(el.parentElement.children, el)
+                    : 0;
+                el.style.transitionDelay = (sib * 0.08) + 's';
+                io.observe(el);
+            });
+        })();
+
+        /* ---------- 导航滚动加深 ---------- */
+        (function () {
+            var header = document.querySelector('.site-header');
+            if (!header) return;
+            function onScroll() {
+                header.classList.toggle('scrolled', window.scrollY > 10);
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+        })();
+
+        /* ---------- 返回顶部 ---------- */
+        (function () {
+            var btn = document.getElementById('backTop');
+            if (!btn) return;
+            function onScroll() {
+                btn.classList.toggle('show', window.scrollY > 400);
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            btn.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            onScroll();
+        })();
+
+        /* ---------- 视频：悬停播放，移开暂停 ---------- */
+        (function () {
+            var v = document.querySelector('.photo-video');
+            if (!v) return;
+            v.addEventListener('mouseenter', function () {
+                v.play().catch(function () {});
+            });
+            v.addEventListener('mouseleave', function () {
+                v.pause();
+            });
+        })();
+    </script>
+
+</body>
+</html>

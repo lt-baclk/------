@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中原文化导览 · 何以中原</title>
+<style>
+  :root {
+    --ink: #1c1a17;
+    --ink-soft: #4a433b;
+    --paper: #f5f0e6;
+    --paper-deep: #ebe3d4;
+    --earth: #8b5e3c;
+    --earth-light: #c49a6c;
+    --bronze: #5c4a2e;
+    --cinnabar: #a63d2f;
+    --jade: #3d6b5c;
+    --rule: rgba(28, 26, 23, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 纹理底纹 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 0;
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ 页眉 ============ */
+  header {
+    padding: 52px 0 32px;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.28em;
+    color: var(--earth);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    line-height: 1.12;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+
+  h1 .accent {
+    color: var(--cinnabar);
+  }
+
+  .subtitle {
+    font-size: 1.12rem;
+    color: var(--ink-soft);
+    max-width: 720px;
+    line-height: 1.85;
+  }
+
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 30px;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    font-family: "PingFang SC", sans-serif;
+  }
+
+  .header-meta span::before {
+    content: "—";
+    margin-right: 8px;
+    color: var(--earth-light);
+  }
+
+  /* ============ 导航 ============ */
+  nav {
+    position: sticky;
+    top: 64px;
+    z-index: 50;
+    background: rgba(245, 240, 230, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  nav a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    padding: 15px 14px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    font-family: "PingFang SC", sans-serif;
+    letter-spacing: 0.04em;
+  }
+
+  nav a:hover {
+    color: var(--cinnabar);
+    border-bottom-color: var(--cinnabar);
+  }
+
+  /* ============ 通用区块 ============ */
+  section {
+    padding: 68px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  section:last-of-type { border-bottom: none; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  .section-num {
+    font-family: "PingFang SC", sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    color: var(--earth-light);
+    font-weight: 600;
+  }
+
+  h2 {
+    font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+
+  .section-lead {
+    color: var(--ink-soft);
+    max-width: 760px;
+    margin-bottom: 38px;
+    font-size: 1.02rem;
+    line-height: 1.9;
+  }
+
+  /* ============ 文明探源 ============ */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    border-top: 2px solid var(--bronze);
+    margin-top: 8px;
+  }
+
+  .timeline-item {
+    padding: 26px 20px 22px;
+    border-right: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .timeline-item:last-child { border-right: none; }
+
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 20px;
+    width: 10px;
+    height: 10px;
+    background: var(--cinnabar);
+    border-radius: 50%;
+  }
+
+  .t-era {
+    font-family: "PingFang SC", sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--earth);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .t-name {
+    font-size: 1.08rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .t-desc {
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    line-height: 1.75;
+  }
+
+  .t-site {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    color: var(--earth);
+    font-family: "PingFang SC", sans-serif;
+  }
+
+  /* ============ 世遗 ============ */
+  .heritage-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  .heritage-card {
+    background: var(--paper);
+    padding: 30px 28px;
+    transition: background 0.3s;
+  }
+
+  .heritage-card:hover {
+    background: var(--paper-deep);
+  }
+
+  .h-tag {
+    font-family: "PingFang SC", sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    color: var(--cinnabar);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .h-name {
+    font-size: 1.22rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .h-desc {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.8;
+  }
+
+  .h-meta {
+    margin-top: 14px;
+    font-size: 0.78rem;
+    color: var(--earth);
+    font-family: "PingFang SC", sans-serif;
+  }
+
+  /* ============ 四大古都 ============ */
+  .capitals {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .capital {
+    border-top: 3px solid var(--earth);
+    padding-top: 22px;
+  }
+
+  .capital:nth-child(1) { border-top-color: var(--bronze); }
+  .capital:nth-child(2) { border-top-color: var(--cinnabar); }
+  .capital:nth-child(3) { border-top-color: var(--jade); }
+  .capital:nth-child(4) { border-top-color: var(--earth-light); }
+
+  .cap-city {
+    font-size: 1.35rem;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+
+  .cap-key {
+    font-family: "PingFang SC", sans-serif;
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    color: var(--earth);
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+
+  .cap-desc {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+
+  .cap-list {
+    list-style: none;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    font-family: "PingFang SC", sans-serif;
+  }
+
+  .cap-list li {
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  .cap-list li:last-child { border-bottom: none; }
+
+  /* ============ 线路 ============ */
+  .routes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .route {
+    background: var(--paper-deep);
+    padding: 28px 28px 24px;
+    border-left: 4px solid var(--cinnabar);
+  }
+
+  .route:nth-child(2) { border-left-color: var(--jade); }
+  .route:nth-child(3) { border-left-color: var(--bronze); }
+  .route:nth-child(4) { border-left-color: var(--earth-light); }
+
+  .r-name {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .r-sub {
+    font-family: "PingFang SC", sans-serif;
+    font-size: 0.76rem;
+    color: var(--earth);
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+  }
+
+  .r-stops {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.9;
+  }
+
+  .r-stops strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .r-note {
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: var(--earth);
+    font-family: "PingFang SC", sans-serif;
+    line-height: 1.7;
+  }
+
+  /* ============ 非遗与美食 ============ */
+  .culture-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .culture-block {
+    border: 1px solid var(--rule);
+    padding: 26px 24px;
+    background: rgba(255,255,255,0.25);
+  }
+
+  .c-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .c-items {
+    list-style: none;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.85;
+  }
+
+  .c-items li {
+    padding: 7px 0;
+    border-bottom: 1px dotted var(--rule);
+  }
+
+  .c-items li:last-child { border-bottom: none; }
+
+  .c-items strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .c-note {
+    margin-top: 14px;
+    font-size: 0.8rem;
+    color: var(--earth);
+    font-family: "PingFang SC", sans-serif;
+    line-height: 1.7;
+  }
+
+  /* ============ 实用 ============ */
+  .practical {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .p-card {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 24px;
+  }
+
+  .p-title {
+    font-family: "PingFang SC", sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    color: var(--earth);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .p-body {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.9;
+  }
+
+  .p-body strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ============ 页脚 ============ */
+  footer {
+    padding: 40px 0 56px;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    font-family: "PingFang SC", sans-serif;
+    line-height: 1.8;
+  }
+
+  footer .rule {
+    height: 1px;
+    background: var(--rule);
+    margin-bottom: 26px;
+  }
+
+  /* ============ 响应式 ============ */
+  @media (max-width: 960px) {
+    .timeline { grid-template-columns: repeat(2, 1fr); }
+    .timeline-item:nth-child(2n) { border-right: none; }
+    .timeline-item { border-bottom: 1px solid var(--rule); }
+    .capitals { grid-template-columns: repeat(2, 1fr); }
+    .culture-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 680px) {
+    .wrap { padding: 0 18px; }
+    .nav-inner { padding: 0 18px; }
+    header { padding: 36px 0 24px; }
+    section { padding: 48px 0; }
+    .timeline { grid-template-columns: 1fr; }
+    .timeline-item { border-right: none; }
+    .heritage-grid { grid-template-columns: 1fr; }
+    .capitals { grid-template-columns: 1fr; }
+    .routes { grid-template-columns: 1fr; }
+    .practical { grid-template-columns: 1fr; }
+  }
+  /* ============ 全站顶部导航 ============ */
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 300;
+    background: rgba(24, 38, 36, 0.93);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(201, 169, 110, 0.18);
+  }
+
+  .sn-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .sn-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #D9BE8C;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-decoration: none;
+  }
+
+  .sn-logo span {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    background: #B22222;
+    color: #FFF6EE;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    transform: rotate(-4deg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .sn-menu {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sn-link {
+    position: relative;
+    display: inline-block;
+    color: rgba(245, 240, 230, 0.82);
+    text-decoration: none;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    letter-spacing: 1.2px;
+    transition: color 0.3s;
+  }
+
+  .sn-link::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 4px;
+    height: 1px;
+    background: #C9A96E;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .sn-link:hover,
+  .sn-link.active {
+    color: #D9BE8C;
+  }
+
+  .sn-link:hover::after,
+  .sn-link.active::after {
+    transform: scaleX(1);
+  }
+
+  @media (max-width: 768px) {
+    .sn-inner {
+      flex-direction: column;
+      height: auto;
+      padding: 10px 14px;
+      gap: 6px;
+    }
+    .sn-menu { flex-wrap: wrap; justify-content: center; gap: 2px; }
+    .sn-link { padding: 6px 10px; font-size: 0.82rem; }
+    nav { position: static; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ================= 全站导航 ================= -->
+<div class="site-nav" role="navigation">
+  <div class="sn-inner">
+    <a href="opening.html" class="sn-logo"><span>豫</span>豫见中原</a>
+    <ul class="sn-menu">
+      <li><a href="opening.html" class="sn-link">首页</a></li>
+      <li><a href="daolan.html" class="sn-link active">中原文化导览</a></li>
+      <li><a href="meishi.html" class="sn-link">中原美食</a></li>
+      <li><a href="gonglue.html" class="sn-link">中原旅游攻略</a></li>
+    </ul>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">中原文化导览 · A Guide to the Central Plains</div>
+    <h1>何以<span class="accent">中原</span></h1>
+    <p class="subtitle">
+      中原，是华夏文明的主根，是国家历史的主脉。从一万年前的定居村落，到夏商周三代的王都气象，再到汉唐宋的盛世荣光，这片土地承载着“中国”之所以为“中国”的深层答案。这份导览，带你从遗址、古都、文字与烟火气中，读懂中原。
+    </p>
+    <div class="header-meta">
+      <span>5 项世界文化遗产</span>
+      <span>4 座古都</span>
+      <span>83 项国家级非遗</span>
+      <span>1 条黄河文明走廊</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#origin">文明探源</a>
+    <a href="#heritage">世遗巡礼</a>
+    <a href="#capitals">四大古都</a>
+    <a href="#routes">线路与行走</a>
+    <a href="#culture">非遗与烟火</a>
+    <a href="#practical">行前须知</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- 文明探源 -->
+  <section id="origin">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2>文明探源：从村落到大国</h2>
+      </div>
+      <p class="section-lead">
+        中原不是一夜之间成为“中国”的。从新密李家沟的小型定居村落，到裴李岗的农耕萌芽，仰韶的彩陶聚落，龙山的城址林立，最终汇聚为二里头的王朝气象——这条脉络清晰而连贯，是中华文明“多元一体”最完整的在地证据。
+      </p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="t-era">距今约 10000 年</div>
+          <div class="t-name">李家沟 · 定居之初</div>
+          <div class="t-desc">小型定居村落出现，定居农业起步，为文明的产生奠定第一块基石。</div>
+          <div class="t-site">新密李家沟遗址</div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-era">距今 8000—7000 年</div>
+          <div class="t-name">裴李岗 · 农耕萌芽</div>
+          <div class="t-desc">河南境内已知最早的新石器时代文化，农耕定居生活开始，文明的种子在此萌芽。</div>
+          <div class="t-site">新郑裴李岗遗址</div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-era">距今 7000—5000 年</div>
+          <div class="t-name">仰韶 · 彩陶繁荣</div>
+          <div class="t-desc">彩陶与聚落大发展，社会复杂化程度逐步加深，“早期中国文化圈”在此形成。</div>
+          <div class="t-site">渑池仰韶村 · 庙底沟 · 大河村</div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-era">距今 5000—4000 年</div>
+          <div class="t-name">龙山 · 城址林立</div>
+          <div class="t-desc">双槐树、平粮台等大中型聚落云集，城址、礼制与等级分化清晰可见，文明曙光已现。</div>
+          <div class="t-site">巩义双槐树 · 淮阳平粮台</div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-era">距今约 3800 年</div>
+          <div class="t-name">二里头 · 王朝肇始</div>
+          <div class="t-desc">夏王朝在中原腹地建立，宫城、青铜礼器与广域王权国家形态出现，“最早的中国”由此展开。</div>
+          <div class="t-site">偃师二里头遗址</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 世遗巡礼 -->
+  <section id="heritage">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2>世遗巡礼：五处遗产，一部中华文明史</h2>
+      </div>
+      <p class="section-lead">
+        河南拥有 5 项世界文化遗产，共 24 处遗产点，总量居全国第二。它们不是孤立的景点，而是从石刻、都城、建筑、丝路与运河五个维度，共同讲述中原在中华文明进程中的枢纽地位[reference:1]。
+      </p>
+
+      <div class="heritage-grid">
+        <div class="heritage-card">
+          <div class="h-tag">世界文化遗产 · 2000 年列入</div>
+          <div class="h-name">洛阳龙门石窟</div>
+          <div class="h-desc">
+            伊河两岸的石灰岩峭壁上，2345 个窟龛、近 11 万尊造像绵延一公里，是世界上造像最多、规模最大的石刻艺术宝库。卢舍那大佛的微笑里，藏着盛唐的气度与皇家意志。
+          </div>
+          <div class="h-meta">洛阳 · 中国石刻艺术的最高峰</div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="h-tag">世界文化遗产 · 2006 年列入</div>
+          <div class="h-name">安阳殷墟</div>
+          <div class="h-desc">
+            中国第一个有文献记载并经甲骨文与考古发掘证实的商代晚期都城，距今 3300 年。甲骨文将中国信史向前推进，青铜器则见证了青铜时代鼎盛期的辉煌。
+          </div>
+          <div class="h-meta">安阳 · 甲骨文的故乡，青铜文明的巅峰</div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="h-tag">世界文化遗产 · 2010 年列入</div>
+          <div class="h-name">登封“天地之中”历史建筑群</div>
+          <div class="h-desc">
+            8 处 11 项建筑，时间跨度从汉代延续至明清，涵盖少林寺、中岳庙、嵩阳书院、观星台、汉三阙等，构成一部中原地区上下 3000 年的形象建筑通史。
+          </div>
+          <div class="h-meta">郑州登封 · 儒释道与天文建筑的汇聚</div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="h-tag">世界文化遗产 · 跨国联合项目</div>
+          <div class="h-name">丝绸之路河南段</div>
+          <div class="h-desc">
+            洛阳作为丝绸之路的东方起点之一，留下回洛仓、含嘉仓、新安汉函谷关等遗产点，见证了汉唐时期东西方物质与文明交流的宏阔图景。
+          </div>
+          <div class="h-meta">洛阳 · 东西文明交汇的东方门户</div>
+        </div>
+
+        <div class="heritage-card" style="grid-column: 1 / -1;">
+          <div class="h-tag">世界文化遗产 · 大运河项目</div>
+          <div class="h-name">大运河河南段</div>
+          <div class="h-desc">
+            通济渠郑州段、商丘南关段与夏邑段，永济渠滑县—浚县段，以及黎阳仓遗址等，共同勾勒出隋唐大运河在中原的漕运网络。运河不仅输送粮帛，也流动着人员、技艺与信仰。
+          </div>
+          <div class="h-meta">郑州 · 商丘 · 安阳滑县 · 鹤壁浚县</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 四大古都 -->
+  <section id="capitals">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2>四大古都：郑州、开封、洛阳、安阳</h2>
+      </div>
+      <p class="section-lead">
+        郑州、开封、洛阳、安阳，四座古都串联起华夏文明从商代早期到北宋的历史主线。按照《黄河古都群世界级旅游目的地建设规划（2025—2035年）》，它们各自以鲜明的文化标识，共同构成“黄河岸边的中国古都群”[reference:2]。
+      </p>
+
+      <div class="capitals">
+        <div class="capital">
+          <div class="cap-city">郑州</div>
+          <div class="cap-key">天地之中 · 功夫之都</div>
+          <div class="cap-desc">
+            商代早期都城所在地，古今交融的国家中心城市。河南博物院 17 万余件馆藏串联起中原文明史，登封“天地之中”建筑群与少林功夫则构成最具辨识度的文化符号。
+          </div>
+          <ul class="cap-list">
+            <li>河南博物院 · 商都遗址博物院</li>
+            <li>少林寺 · 嵩阳书院 · 观星台</li>
+            <li>只有河南·戏剧幻城</li>
+            <li>黄河文化公园</li>
+          </ul>
+        </div>
+
+        <div class="capital">
+          <div class="cap-city">开封</div>
+          <div class="cap-key">悬河古都 · 东京梦华</div>
+          <div class="cap-desc">
+            北宋都城汴京的市井风华在此凝固。清明上河园以《清明上河图》为蓝本再现宋代街市，城摞城奇观则无声诉说着千年黄河与城池的纠缠。
+          </div>
+          <ul class="cap-list">
+            <li>清明上河园 · 万岁山武侠城</li>
+            <li>开封府 · 中国翰园碑林</li>
+            <li>龙亭 · 铁塔 · 大相国寺</li>
+            <li>汴河夜游 · 宋韵市井</li>
+          </ul>
+        </div>
+
+        <div class="capital">
+          <div class="cap-city">洛阳</div>
+          <div class="cap-key">千年古都 · 牡丹花城</div>
+          <div class="cap-desc">
+            十三朝古都，隋唐盛景与牡丹芬芳萦绕。从二里头到隋唐洛阳城，“五都荟洛”在 30 余公里走廊间次第铺展，是理解中国王朝历史最密集的现场。
+          </div>
+          <ul class="cap-list">
+            <li>龙门石窟 · 白马寺</li>
+            <li>二里头夏都遗址博物馆</li>
+            <li>隋唐洛阳城 · 洛邑古城</li>
+            <li>洛阳博物馆 · 古墓博物馆</li>
+          </ul>
+        </div>
+
+        <div class="capital">
+          <div class="cap-city">安阳</div>
+          <div class="cap-key">中国字都 · 殷商胜地</div>
+          <div class="cap-desc">
+            甲骨文的神秘与殷墟的厚重，使安阳成为追溯中华文明基因密码的关键一站。中国文字博物馆与殷墟遗址，构成一条从文字到王朝的完整叙事。
+          </div>
+          <ul class="cap-list">
+            <li>殷墟宫殿宗庙遗址 · 殷墟博物馆</li>
+            <li>中国文字博物馆</li>
+            <li>曹操高陵遗址博物馆</li>
+            <li>羑里城 · 岳飞纪念馆</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 线路 -->
+  <section id="routes">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2>线路与行走：把中原走成一条线</h2>
+      </div>
+      <p class="section-lead">
+        中原文化不适合“打卡式”浏览。以下线路依据 2026 年河南官方发布的主题线路与“黄河古都群”规划整理，兼顾文明探源、古都穿越与沉浸体验，可按假期长度自由组合[reference:3][reference:4]。
+      </p>
+
+      <div class="routes">
+        <div class="route">
+          <div class="r-name">汉字文化寻踪之旅</div>
+          <div class="r-sub">安阳 · 2—3 天 · 从甲骨文到汉字长河</div>
+          <div class="r-stops">
+            <strong>中国文字博物馆</strong> → <strong>殷墟宫殿宗庙遗址</strong> → <strong>殷墟博物馆</strong> → 曹操高陵遗址博物馆 → 实景演出《洹溯大邑商》 → 羑里城。
+          </div>
+          <div class="r-note">一片甲骨惊天下。在纱厂1903可体验甲骨文拓印，把“文字的基因”带回家[reference:5]。</div>
+        </div>
+
+        <div class="route">
+          <div class="r-name">黄河大遗址寻溯之旅</div>
+          <div class="r-sub">沿黄五城 · 4—5 天 · 文明主根走廊</div>
+          <div class="r-stops">
+            以黄河文化为核心脉络，串联 <strong>三门峡</strong>（仰韶文化）、<strong>洛阳</strong>（二里头·龙门）、<strong>郑州</strong>（商都·天地之中）、<strong>开封</strong>（宋韵）、<strong>安阳</strong>（殷墟）五座沿黄重点城市。
+          </div>
+          <div class="r-note">2026 年“中国旅游日”河南精品线路，构筑三百公里华夏文明走廊[reference:6]。</div>
+        </div>
+
+        <div class="route">
+          <div class="r-name">郑洛汴精华线</div>
+          <div class="r-sub">郑州—洛阳—开封 · 4 天 3 夜 · 首次到访首选</div>
+          <div class="r-stops">
+            <strong>D1 郑州</strong>：河南博物院（贾湖骨笛、妇好鸮尊）→ 商都遗址；<strong>D2 洛阳</strong>：龙门石窟 → 洛邑古城；<strong>D3 登封</strong>：少林寺 → 嵩阳书院；<strong>D4 开封</strong>：清明上河园 → 汴河夜游。
+          </div>
+          <div class="r-note">一条线覆盖博物院、石窟、功夫与宋韵，节奏紧凑，适合第一次“读懂河南”[reference:7]。</div>
+        </div>
+
+        <div class="route">
+          <div class="r-name">探源早期中国 · 考古研学线</div>
+          <div class="r-sub">一核四线 · 深度研学 · 面向文明起源</div>
+          <div class="r-stops">
+            <strong>一核</strong>：河洛地区（二里头·偃师商城）；<strong>西线</strong>三门峡（仰韶）；<strong>北线</strong>郑州（商代都城与礼制）；<strong>东线</strong>漯河（裴李岗至龙山）；<strong>南线</strong>周口（平粮台古城）。
+          </div>
+          <div class="r-note">立足“中华文明探源工程”成果，适合对考古与文明起源有深度兴趣的旅行者。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 非遗与烟火 -->
+  <section id="culture">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <h2>非遗与烟火：中原不止有遗址</h2>
+      </div>
+      <p class="section-lead">
+        中原文化的厚度，一半在博物馆，一半在戏台、窑火、拳场与汤碗里。河南有 83 项国家级非遗、1030 项省级非遗，其中 5 项列入联合国教科文组织人类非遗名录。2026 年 12 月，“中餐”申遗成功，河南的逍遥胡辣汤与洛阳水席作为重要组成部分，汇入人类非遗谱系[reference:9][reference:10]。
+      </p>
+
+      <div class="culture-grid">
+        <div class="culture-block">
+          <div class="c-title">一碗汤 · 一桌席</div>
+          <ul class="c-items">
+            <li><strong>逍遥胡辣汤</strong>：近 30 种香辛料，骨汤慢熬，“辣而不燥、香而不冲”，是中原早餐的魂魄[reference:11]。</li>
+            <li><strong>洛阳水席</strong>：八冷八热十六道菜，汤汤水水不间断，以水为介质、以汤行菜，是豫菜筵席的代表[reference:12]。</li>
+            <li><strong>开封灌汤包 · 河南烩面</strong>：市井烟火里的中原味道。</li>
+          </ul>
+          <div class="c-note">“游龙门、赏牡丹、品水席”，是洛阳最经典的文化动线。</div>
+        </div>
+
+        <div class="culture-block">
+          <div class="c-title">戏 · 瓷 · 拳</div>
+          <ul class="c-items">
+            <li><strong>豫剧</strong>：中原大地最嘹亮的乡音，从《花木兰》到现代创新演绎，始终活在民间[reference:13]。</li>
+            <li><strong>钧瓷 · 汝瓷</strong>：宋代五大名窑中的中原双璧。钧瓷“入窑一色，出窑万彩”，汝瓷天青温润，是泥与火的艺术[reference:14]。</li>
+            <li><strong>陈氏太极拳</strong>：源于焦作温县陈家沟，以柔克刚，是中原对身体哲学的独特表达。</li>
+          </ul>
+          <div class="c-note">在神垕古镇、汝州、陈家沟，都可以找到活态体验场景。</div>
+        </div>
+
+        <div class="culture-block">
+          <div class="c-title">鼓 · 绣 · 节气</div>
+          <ul class="c-items">
+            <li><strong>河洛大鼓 · 中州大鼓</strong>：说唱与巨鼓，记录着中原的乡音与性情[reference:15]。</li>
+            <li><strong>汴绣 · 木版年画</strong>：朱仙镇木版年画是中国四大年画之一，线条里的年味从未褪色。</li>
+            <li><strong>二十四节气</strong>：中原是节气文化的重要实践地，非遗正以“节气里的河南”方式重新进入当代生活[reference:16]。</li>
+          </ul>
+          <div class="c-note">关注非遗馆、考古遗址公园的活态展演，比单纯“看展”更有收获。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 行前须知 -->
+  <section id="practical">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">06</span>
+        <h2>行前须知：把时间留给中原</h2>
+      </div>
+      <p class="section-lead">
+        中原的“阅读成本”不在门票，而在准备。以下几条实用信息，帮你避开最常见的坑。
+      </p>
+
+      <div class="practical">
+        <div class="p-card">
+          <div class="p-title">河南博物院 · 预约是硬门槛</div>
+          <div class="p-body">
+            免费参观，但须通过 <strong>“河南博物院”微信公众号小程序</strong> 实名预约，通常提前 5 天放票（每日放票时间以小程序为准）。<strong>周一闭馆</strong>（法定节假日除外）。若白天票已满，可关注夜场票与特展票，人少且体验更佳[reference:17]。
+          </div>
+        </div>
+
+        <div class="p-card">
+          <div class="p-title">交通 · 以郑州为枢纽</div>
+          <div class="p-body">
+            郑州是全省交通枢纽，高铁至洛阳约 40 分钟、开封约 25 分钟、安阳约 1 小时。市内以地铁 + 打车为主；前往登封少林寺、只有河南·戏剧幻城等郊区目的地，建议预留完整半天至一天。河南博物院位于郑州金水区农业路，地铁 2 号线关虎屯站步行可达[reference:19]。
+          </div>
+        </div>
+
+        <div class="p-card">
+          <div class="p-title">时间 · 至少 5 天，分两次更好</div>
+          <div class="p-body">
+            若首次到访，<strong>“郑州 2 天 + 洛阳 2 天 + 开封 1 天”</strong> 是较均衡的节奏。若对文明探源或殷商文字有特别兴趣，建议单独安排安阳 2—3 天，并提前了解殷墟博物馆、中国文字博物馆的开放信息。洛阳的龙门石窟、二里头、隋唐洛阳城可以按“一天一条线”拆开，避免审美疲劳。
+          </div>
+        </div>
+
+        <div class="p-card">
+          <div class="p-title">体验 · 把“看”变成“做”</div>
+          <div class="p-body">
+            中原文化的精髓在活态传承。在洛阳可安排汉服妆造与洛邑古城夜游；在开封清明上河园参与宋式市井互动；在安阳体验甲骨文拓印；在神垕或汝州亲手触碰钧瓷、汝瓷的窑火。这些体验往往比多跑一个景点更能留下记忆。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="rule"></div>
+    <p>
+      中原文化导览 · 资料依据河南省人民政府门户网站、河南省文化和旅游厅、河南日报、央视《非遗里的中国》等公开信息整理，涵盖 2025—2026 年最新规划与非遗动态。遗址与场馆开放信息可能调整，出行前请以官方最新公告为准。
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

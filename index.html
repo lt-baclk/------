@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0E1E20" />
+<title>豫见中原 · 开场</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap">
+<style>
+/* =========================================================
+   全局变量：颜色 / 时长 / 延迟 / 缓动，集中在这里调
+   ========================================================= */
+:root{
+  /* —— 色彩 —— */
+  --c-bronze:      #2F4F4F;   /* 青铜绿 */
+  --c-bronze-deep: #0E1E20;   /* 近黑青铜绿（遮罩色） */
+  --c-jun:         #8B3A3A;   /* 钧红 */
+  --c-gold:        #C9A96E;   /* 黄河金 */
+  --c-jade:        #F5F0E6;   /* 玉白 */
+  --c-seal:        #B22222;   /* 印章红 */
+  --c-ink:         #241A0C;   /* 按钮 hover 时的深色字 */
+
+  /* —— 动画时长 —— */
+  --d-veil:    .9s;    /* 深色遮罩淡出 */
+  --d-glow:    1.15s;  /* 中央光晕扩散 */
+  --d-ink:     .45s;   /* 单字墨渗 */
+  --d-track:   .6s;    /* 字距收拢 */
+  --d-line:    .5s;    /* 金线展开 */
+  --d-sub:     .5s;    /* 副标题淡入 */
+  --d-seal:    .5s;    /* 印章落下 */
+  --d-btn:     .45s;   /* 按钮上浮 */
+  --d-sweep:   1.15s;  /* 光束扫过 */
+  --d-exit:    .7s;    /* 退场 */
+  --d-breathe: 2.4s;   /* 按钮呼吸光晕 */
+
+  /* —— 动画延迟（时间轴） —— */
+  --t-title:   .2s;    /* 主标题起点 */
+  --t-stagger: .12s;   /* 逐字间隔 */
+  --t-line:    .8s;    /* 金线 / 副标题 */
+  --t-seal:    1s;     /* 印章 */
+  --t-btn:     1.2s;   /* 按钮 */
+  --t-sweep:   .15s;   /* 光束 */
+
+  /* —— 缓动 —— */
+  --e-out:  cubic-bezier(.22,.61,.36,1);
+  --e-ink:  cubic-bezier(.25,.72,.32,1);
+  --e-back: cubic-bezier(.34,1.4,.64,1);
+
+  /* —— 字距（移动端会覆盖） —— */
+  --track-from: 24px;
+  --track-to:   6px;
+}
+
+/* ========================= 基础重置 ========================= */
+*,
+*::before,
+*::after{ box-sizing: border-box; }
+
+html, body{
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;                 /* 无滚动条 */
+  background: var(--c-bronze-deep);
+}
+
+html{ -webkit-text-size-adjust: 100%; }
+
+body{
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  color: var(--c-jade);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ========================= 开场层 ========================= */
+.opening{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;          /* 老浏览器兜底 */
+  height: 100dvh;         /* 新浏览器动态视口 */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+
+  /* 宣纸 + 青铜绿 + 钧红 + 黄河金的层次底色 */
+  background-color: #14262A;
+  background-image:
+    radial-gradient(120% 90% at 50% 38%, rgba(201,169,110,.16) 0%, rgba(201,169,110,0) 55%),
+    radial-gradient(80% 70% at 14% 86%,  rgba(139,58,58,.30)  0%, rgba(139,58,58,0)  62%),
+    radial-gradient(75% 75% at 88% 10%,  rgba(47,79,79,.85)   0%, rgba(47,79,79,0)   66%),
+    linear-gradient(155deg, #101F22 0%, #2F4F4F 52%, #16292B 100%);
+}
+
+/* 极淡纸纹：细横纹 + 细竖纹 + 微弱斑点，模拟宣纸肌理 */
+.opening::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .9;
+  background-image:
+    repeating-linear-gradient(0deg,
+      rgba(245,240,230,.040) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg,
+      rgba(245,240,230,.028) 0 1px, transparent 1px 4px),
+    repeating-radial-gradient(circle at 50% 50%,
+      rgba(0,0,0,.055) 0 1px, transparent 1px 5px);
+}
+
+/* 外围细金画框，增强装裱感 */
+.opening::after{
+  content: "";
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(201,169,110,.14);
+  border-radius: 6px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 中央圆形光晕 */
+.glow{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120vmin;
+  height: 120vmin;
+  margin: -60vmin 0 0 -60vmin;
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle,
+    rgba(201,169,110,.55) 0%,
+    rgba(201,169,110,.18) 28%,
+    rgba(201,169,110,0)   62%);
+  filter: blur(3px);
+  animation: glowSpread var(--d-glow) var(--e-out) 0s both;
+}
+
+/* 深色遮罩：0s 时覆盖全场，随后淡出 */
+.veil{
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(14,30,32,0) 0%, rgba(8,18,20,.94) 72%),
+    linear-gradient(#0A1517, #0A1517);
+  animation: veilOut var(--d-veil) var(--e-out) 0s both;
+}
+
+/* 斜向光束扫过（只播放一次） */
+.light-sweep{
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(100deg,
+    transparent 35%,
+    rgba(245,240,230,.06) 44%,
+    rgba(245,240,230,.18) 49%,
+    rgba(245,240,230,.30) 50%,
+    rgba(245,240,230,.18) 51%,
+    rgba(245,240,230,.06) 56%,
+    transparent 65%);
+  animation: sweep var(--d-sweep) ease-out var(--t-sweep) both;
+}
+
+/* ========================= 内容舞台 ========================= */
+.stage{
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 0 24px;
+  text-align: center;
+}
+
+/* —— 副标题 —— */
+.subtitle{
+  margin: 0 0 10px;
+  font-size: .84rem;
+  font-weight: 400;
+  letter-spacing: .42em;
+  text-indent: .42em;
+  color: rgba(201,169,110,.92);
+  animation: fadeUp var(--d-sub) var(--e-out) var(--t-line) both;
+}
+
+/* —— 主标题容器（印章的定位参照） —— */
+.title-wrap{
+  position: relative;
+  display: inline-block;
+}
+
+/* —— 主标题 —— */
+.title{
+  margin: 0;
+  padding: 0;
+  font-size: clamp(2.1rem, 6vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: var(--track-to);
+  text-indent: var(--track-to);
+  color: var(--c-jade);
+  text-shadow:
+    0 0 26px rgba(201,169,110,.28),
+    0 2px 12px rgba(0,0,0,.5);
+  animation: tracking var(--d-track) var(--e-out) var(--t-title) both;
+}
+
+/* 单字：墨渗 */
+.title span{
+  display: inline-block;
+  opacity: 1;                       /* 最终态；首帧由 fill-mode: both 压成 0 */
+  animation: inkIn var(--d-ink) var(--e-ink) both;
+}
+.title span:nth-child(1){ animation-delay: calc(var(--t-title) + var(--t-stagger) * 0); }
+.title span:nth-child(2){ animation-delay: calc(var(--t-title) + var(--t-stagger) * 1); }
+.title span:nth-child(3){ animation-delay: calc(var(--t-title) + var(--t-stagger) * 2); }
+.title span:nth-child(4){ animation-delay: calc(var(--t-title) + var(--t-stagger) * 3); }
+
+/* —— 方形印章「豫」 —— */
+.seal{
+  position: absolute;
+  right: -58px;
+  top: -6px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: var(--c-seal);
+  color: #FFF6EE;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  text-indent: 0;
+  transform: rotate(-4deg);
+  box-shadow:
+    0 0 0 2px rgba(178,34,34,.35),
+    0 8px 18px rgba(0,0,0,.42);
+  animation: sealDrop var(--d-seal) var(--e-back) var(--t-seal) both;
+}
+
+/* —— 金色细分隔线 —— */
+.divider{
+  width: min(280px, 62vw);
+  height: 1px;
+  margin-top: 22px;
+  background: linear-gradient(90deg,
+    rgba(201,169,110,0) 0%,
+    rgba(201,169,110,.85) 18%,
+    rgba(245,240,230,.95) 50%,
+    rgba(201,169,110,.85) 82%,
+    rgba(201,169,110,0) 100%);
+  transform-origin: center center;
+  transform: scaleX(1);
+  animation: lineGrow var(--d-line) var(--e-out) var(--t-line) both;
+}
+
+/* —— 按钮包裹层（负责入场动画，避免与 hover 的 transform 冲突） —— */
+.btn-wrap{
+  margin-top: 36px;
+  display: flex;
+  justify-content: center;
+  animation: btnIn var(--d-btn) var(--e-out) var(--t-btn) both;
+}
+
+/* —— 按钮本体 —— */
+.btn{
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 172px;
+  height: 48px;
+  padding: 0 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(201,169,110,.82);
+  background: transparent;
+  color: var(--c-jade);
+  font-family: inherit;
+  font-size: 1rem;
+  letter-spacing: .22em;
+  text-indent: .22em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color .3s var(--e-out),
+    color            .3s var(--e-out),
+    border-color     .3s var(--e-out),
+    box-shadow       .3s var(--e-out),
+    transform        .25s var(--e-out);
+}
+
+/* 按钮外圈呼吸光晕 */
+.btn::after{
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 999px;
+  border: 1px solid rgba(201,169,110,.5);
+  opacity: 0;
+  pointer-events: none;
+  animation: breathe var(--d-breathe) ease-in-out calc(var(--t-btn) + .45s) infinite;
+}
+
+/* hover：填充黄河金 + 文字变深 + 上移 2px + 金色外阴影 */
+@media (hover: hover){
+  .btn:hover{
+    background: var(--c-gold);
+    color: var(--c-ink);
+    border-color: var(--c-gold);
+    transform: translateY(-2px);
+    box-shadow:
+      0 10px 28px rgba(201,169,110,.34),
+      0 0 0 1px rgba(201,169,110,.55);
+  }
+}
+
+/* active：轻微缩回 */
+.btn:active{
+  transform: translateY(-2px) scale(.96);
+}
+
+/* 键盘聚焦：明显的 focus-visible 描边 */
+.btn:focus{ outline: none; }
+.btn:focus-visible{
+  outline: 2px solid var(--c-jade);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 6px rgba(245,240,230,.12);
+}
+
+/* —— 右下角说明文字 —— */
+.credit{
+  position: absolute;
+  right: 20px;
+  bottom: 16px;
+  z-index: 4;
+  margin: 0;
+  font-size: .68rem;
+  letter-spacing: .12em;
+  color: rgba(245,240,230,.42);
+  animation: fadeUp var(--d-sub) var(--e-out) var(--t-line) both;
+}
+
+/* =========================================================
+   关键帧
+   ========================================================= */
+@keyframes veilOut{
+  from{ opacity: 1; }
+  to  { opacity: 0; }
+}
+
+@keyframes glowSpread{
+  from{ opacity: .95; transform: scale(.30); }
+  to  { opacity: .14; transform: scale(1.30); }
+}
+
+/* 墨渗：模糊 → 清晰，下沉 → 归位 */
+@keyframes inkIn{
+  0%  { opacity: 0; filter: blur(8px); transform: translateY(20px); }
+  60% { opacity: 1; }
+  100%{ opacity: 1; filter: blur(0);   transform: translateY(0); }
+}
+
+/* 字距收拢 */
+@keyframes tracking{
+  from{ letter-spacing: var(--track-from); }
+  to  { letter-spacing: var(--track-to); }
+}
+
+@keyframes fadeUp{
+  from{ opacity: 0; transform: translateY(10px); }
+  to  { opacity: 1; transform: translateY(0); }
+}
+
+/* 金线从中心向两侧展开 */
+@keyframes lineGrow{
+  from{ transform: scaleX(0); opacity: .25; }
+  to  { transform: scaleX(1); opacity: 1; }
+}
+
+/* 印章落下 + 一次轻微回弹 */
+@keyframes sealDrop{
+  0%  { opacity: 0; transform: translateY(-64px) rotate(-14deg) scale(1.40); }
+  55% { opacity: 1; transform: translateY(4px)   rotate(-4deg)  scale(.94); }
+  78% {             transform: translateY(-3px)  rotate(-4deg)  scale(1.05); }
+  100%{ opacity: 1; transform: translateY(0)     rotate(-4deg)  scale(1); }
+}
+
+@keyframes btnIn{
+  from{ opacity: 0; transform: translateY(14px); }
+  to  { opacity: 1; transform: translateY(0); }
+}
+
+/* 呼吸光晕：幅度很小 */
+@keyframes breathe{
+  0%, 100%{ opacity: .16; transform: scale(1); }
+  50%     { opacity: .55; transform: scale(1.045); }
+}
+
+/* 光束从左扫到右，只播一次 */
+@keyframes sweep{
+  0%  { transform: translateX(-100%) skewX(-12deg); opacity: 0; }
+  18% { opacity: 1; }
+  100%{ transform: translateX(100%)  skewX(-12deg); opacity: 0; }
+}
+
+/* 退场：向上推走 + 淡出 */
+@keyframes layerExit{
+  0%  { transform: translateY(0);    opacity: 1; }
+  100%{ transform: translateY(-100%); opacity: 0; }
+}
+
+/* =========================================================
+   已看过（同一标签页二次进入）：跳过全部入场动画
+   ========================================================= */
+html.is-seen .veil,
+html.is-seen .glow,
+html.is-seen .light-sweep{
+  animation: none !important;
+  opacity: 0 !important;
+}
+html.is-seen .subtitle,
+html.is-seen .title,
+html.is-seen .title span,
+html.is-seen .divider,
+html.is-seen .seal,
+html.is-seen .btn-wrap,
+html.is-seen .credit{
+  animation: none !important;
+}
+html.is-seen .btn::after{
+  animation: none !important;
+  opacity: .25;
+}
+
+/* =========================================================
+   无障碍：减少动态
+   ========================================================= */
+@media (prefers-reduced-motion: reduce){
+  .veil,
+  .glow,
+  .light-sweep{
+    animation: none !important;
+    opacity: 0 !important;
+  }
+  .subtitle,
+  .title,
+  .title span,
+  .divider,
+  .seal,
+  .btn-wrap,
+  .credit{
+    animation: none !important;
+  }
+  .btn::after{
+    animation: none !important;
+    opacity: .25;
+  }
+  .btn{ transition: none !important; }
+}
+
+/* =========================================================
+   响应式：≤768px
+   ========================================================= */
+@media (max-width: 768px){
+  :root{
+    --track-from: 18px;
+    --track-to:   4px;
+  }
+
+  .title{
+    font-size: 2rem;              /* 主标题降到 2rem */
+  }
+
+  .subtitle{
+    font-size: .76rem;
+    letter-spacing: .3em;
+    text-indent: .3em;
+  }
+
+  .seal{
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+    right: -42px;
+    top: -4px;
+  }
+
+  .btn-wrap{
+    width: 100%;
+    max-width: 260px;             /* 按钮宽度 100%，最大 260px */
+  }
+
+  .btn{
+    width: 100%;
+    min-width: 0;
+    font-size: .95rem;
+  }
+
+  .credit{
+    right: 14px;
+    bottom: 12px;
+    font-size: .62rem;
+  }
+}
+</style>
+</head>
+<body>
+
+  <!-- ===================== 开场层 ===================== -->
+  <section class="opening" id="opening" aria-label="豫见中原 · 展览开场">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="light-sweep" aria-hidden="true"></div>
+
+    <main class="stage">
+      <p class="subtitle">天地之中 · 华夏之源</p>
+
+      <div class="title-wrap">
+        <h1 class="title"><span>豫</span><span>见</span><span>中</span><span>原</span></h1>
+        <span class="seal" aria-hidden="true">豫</span>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <div class="btn-wrap">
+        <button class="btn" id="enterBtn" type="button">开始展览</button>
+      </div>
+    </main>
+
+    <p class="credit">2026 · Web 前端期末作业</p>
+  </section>
+
+<script>
+/* =========================================================
+   开场页逻辑（IIFE，不污染全局）
+   ========================================================= */
+(function () {
+  'use strict';
+
+  /* ========== 可修改常量 ========== */
+  var HOME_URL  = 'opening.html';            // ← 跳转目标，改这里（首页文件已命名为 opening.html）
+  var SEEN_KEY  = 'yz-opening-seen-v1';      // sessionStorage 键名
+
+  var root    = document.documentElement;
+  var opening = document.getElementById('opening');
+  var btn     = document.getElementById('enterBtn');
+
+  var leaving = false;   // 防止重复触发
+
+  /* ---------- sessionStorage：是否已看过 ---------- */
+  function readSeen() {
+    try { return sessionStorage.getItem(SEEN_KEY) === '1'; } catch (e) { return false; }
+  }
+  function markSeen() {
+    try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) { /* 隐私模式下忽略 */ }
+  }
+
+  // 已看过 → 直接呈现最终画面（CSS 里 html.is-seen 关闭所有入场动画）
+  if (readSeen()) root.classList.add('is-seen');
+
+  /* ---------- 跳转 ---------- */
+  function goHome() {
+    window.location.href = HOME_URL;
+  }
+
+  /* ---------- 进入首页 ---------- */
+  function enter() {
+    if (leaving) return;
+    leaving = true;
+    markSeen();
+
+    var reduce = window.matchMedia &&
+                 window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 减少动态：不做退场，直接跳转
+    if (reduce) { goHome(); return; }
+
+    opening.classList.add('is-leaving');
+
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      goHome();
+    }
+
+    // 退场动画结束即跳转
+    opening.addEventListener('animationend', function (e) {
+      if (e.target === opening && e.animationName === 'layerExit') finish();
+    });
+
+    // 兜底：万一动画事件未触发（标签页切后台等），1.2s 后强制跳转
+    setTimeout(finish, 1200);
+  }
+
+  /* ---------- 交互绑定 ---------- */
+  btn.addEventListener('click', enter);
+
+  // Enter 键等同于点击按钮
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === 'NumpadEnter') {
+      e.preventDefault();
+      enter();
+    }
+  });
+
+  // 鼠标滚轮向下 → 进入
+  window.addEventListener('wheel', function (e) {
+    if (e.deltaY > 0) enter();
+  }, { passive: true });
+
+  /* ---------- 从 bfcache 返回时恢复可视状态 ---------- */
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) {
+      leaving = false;
+      opening.classList.remove('is-leaving');
+      root.classList.add('is-seen');
+    }
+  });
+})();
+</script>
+</body>
+</html>
